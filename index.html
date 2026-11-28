@@ -1,0 +1,1609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kite Go-To-Market Strategy: The Road to 20,000 Activated Users</title>
+<meta name="description" content="Kite's 60-day go-to-market strategy — the road to 20,000 activated users.">
+<link rel="icon" href="/icon.svg">
+<style>
+@font-face {
+  font-family: "Bricolage";
+  src: url("/bricolage-latin.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  font-weight: 100 900;
+  src: url("/inter-latin.woff2") format("woff2");
+  font-display: swap;
+}
+:root {
+  /* kiteapp.xyz design tokens */
+  --kite-50:  #ecfdf3;
+  --kite-100: #d1fadf;
+  --kite-200: #a6f4c5;
+  --kite-300: #6ce9a6;
+  --kite-400: #32d583;
+  --kite-500: #12b76a;
+  --kite-600: #039855;
+  --kite-700: #027a48;
+  --kite-800: #05603a;
+  --kite-900: #054f31;
+  --primary: hsl(152 89% 39%);
+  --primary-dark: var(--kite-700);
+  --primary-soft: var(--kite-50);
+  --bg: hsl(140 20% 99%);
+  --fg: hsl(150 30% 6%);
+  --muted: hsl(150 8% 42%);
+  --border: hsl(150 14% 90%);
+  --card: #fff;
+  --radius: 1rem;
+  --sidebar-w: 264px;
+  --topbar-h: 56px;
+  --mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  --display: "Bricolage", Georgia, serif;
+  /* green-tinted shadows, same as kiteapp.xyz */
+  --shadow-card: 0 1px 2px rgba(4, 60, 28, .05), 0 0 0 1px rgba(4, 60, 28, .04);
+  --shadow-pop: 0 10px 24px -12px rgba(4, 60, 28, .25);
+  --shadow-lg: 0 16px 32px -16px rgba(4, 60, 28, .28);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--topbar-h) + 16px); }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 15px/1.65 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+::selection { background: var(--kite-200); color: var(--kite-900); }
+a { color: var(--primary-dark); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ---------- Top bar ---------- */
+.topbar {
+  position: fixed; inset: 0 0 auto 0; height: var(--topbar-h); z-index: 50;
+  display: flex; align-items: center; gap: 14px; padding: 0 20px;
+  background: rgba(255,255,255,.92); backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.topbar img { height: 22px; }
+.topbar .doc-title {
+  font-size: 13px; color: var(--muted); padding-left: 14px;
+  border-left: 1px solid var(--border);
+}
+.topbar .doc-title b { color: var(--fg); font-weight: 600; }
+.topbar .spacer { flex: 1; }
+.version-badge {
+  font-size: 11.5px; font-weight: 600; color: var(--kite-700);
+  background: var(--kite-50); border: 1px solid var(--kite-200);
+  padding: 3px 12px; border-radius: 999px;
+}
+.menu-btn {
+  display: none; border: 1px solid var(--border); background: #fff;
+  border-radius: 12px; width: 40px; height: 40px; font-size: 18px; cursor: pointer;
+  box-shadow: var(--shadow-card);
+}
+
+/* ---------- Shell ---------- */
+.shell { display: flex; padding-top: var(--topbar-h); }
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+  position: fixed; top: var(--topbar-h); bottom: 0; left: 0; width: var(--sidebar-w);
+  overflow-y: auto; padding: 24px 16px 40px; border-right: 1px solid var(--border);
+  background: var(--bg);
+}
+.sidebar .nav-group { margin-bottom: 4px; }
+.sidebar .nav-label {
+  font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em;
+  color: var(--muted); margin: 22px 12px 6px;
+}
+.sidebar .nav-label:first-child { margin-top: 0; }
+.sidebar a.nav-link {
+  display: block; padding: 6px 12px; margin: 1px 0; border-radius: 10px;
+  color: hsl(150 15% 30%); font-size: 13.5px; text-decoration: none;
+  transition: background .15s, color .15s;
+}
+.sidebar a.nav-link:hover { background: var(--kite-50); color: var(--kite-800); text-decoration: none; }
+.sidebar a.nav-link.sub { padding-left: 26px; font-size: 13px; color: var(--muted); }
+.sidebar a.nav-link.active {
+  color: var(--kite-700); background: var(--kite-50); font-weight: 600;
+  box-shadow: inset 2px 0 0 var(--kite-500);
+}
+
+/* ---------- Content ---------- */
+.content {
+  flex: 1; min-width: 0; margin-left: var(--sidebar-w);
+  padding: 40px 48px 80px; max-width: calc(100% - var(--sidebar-w));
+}
+.content-inner { max-width: 780px; }
+
+.breadcrumb { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+.breadcrumb span { color: var(--fg); }
+
+h1, h2, h3, h4 { font-family: var(--display); line-height: 1.25; }
+h1 { font-size: 34px; margin: 0 0 12px; letter-spacing: -.02em; }
+h2 {
+  font-size: 24px; margin: 0 0 14px; padding-top: 26px;
+  border-top: 1px solid var(--border); letter-spacing: -.01em;
+}
+h2:first-of-type { border-top: 0; padding-top: 0; }
+h3 { font-size: 17.5px; margin: 30px 0 10px; }
+h4 { font-size: 14.5px; margin: 20px 0 8px; }
+h2 a.anchor, h3 a.anchor, h4 a.anchor { color: inherit; text-decoration: none; }
+h2 a.anchor:hover::after, h3 a.anchor:hover::after {
+  content: " #"; color: var(--kite-500); font-family: var(--mono); font-size: .8em;
+}
+.lead { font-size: 16.5px; color: hsl(150 12% 30%); margin: 0 0 20px; }
+p { margin: 0 0 14px; }
+section { margin-bottom: 56px; }
+
+.kicker {
+  font-family: var(--mono); font-size: 11.5px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .1em; color: var(--kite-600);
+  margin-bottom: 6px;
+}
+.muted { color: var(--muted); }
+
+/* Callouts — kiteapp.xyz soft gradient panel */
+.callout {
+  border: 1px solid var(--kite-100);
+  background: linear-gradient(135deg, var(--kite-50) 0%, hsl(150 55% 97%) 100%);
+  border-radius: var(--radius); padding: 18px 20px; margin: 18px 0;
+  box-shadow: var(--shadow-card);
+}
+.callout .callout-tag {
+  font-family: var(--mono); font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .08em; color: var(--kite-700);
+}
+.callout h3 { margin-top: 6px; }
+.callout p:last-child { margin-bottom: 0; }
+
+/* Stat grid */
+.stats {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px; margin: 20px 0;
+}
+.stat {
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--card);
+  padding: 16px 18px; box-shadow: var(--shadow-card);
+  transition: border-color .15s, box-shadow .15s;
+}
+.stat:hover { border-color: rgba(18,183,106,.4); box-shadow: var(--shadow-pop); }
+.stat .k { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.stat .v { font-family: var(--display); font-size: 26px; font-weight: 700; color: var(--kite-700); margin: 4px 0 2px; letter-spacing: -.01em; }
+.stat .d { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+
+/* Tables */
+.table-wrap {
+  overflow-x: auto; margin: 18px 0; border: 1px solid var(--border);
+  border-radius: var(--radius); background: var(--card); box-shadow: var(--shadow-card);
+}
+table { border-collapse: collapse; width: 100%; min-width: 680px; font-size: 12.5px; background: var(--card); }
+th, td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--border); }
+thead th {
+  position: sticky; top: 0; background: var(--kite-50);
+  font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em;
+  color: var(--kite-700); white-space: nowrap;
+}
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:hover td { background: var(--kite-50); }
+td .cell-title { font-weight: 600; }
+td .cell-sub { font-size: 11.5px; color: var(--muted); font-family: var(--mono); }
+tr.bench td { background: var(--kite-100); }
+tr.bench:hover td { background: var(--kite-100); }
+
+/* Badges — rounded-full kite pills */
+.badge {
+  display: inline-block; font-family: var(--mono); font-size: 10.5px; font-weight: 600;
+  padding: 3px 10px; border-radius: 999px; white-space: nowrap;
+}
+.badge.t1 { background: var(--kite-100); color: var(--kite-700); }
+.badge.t2 { background: hsl(200 70% 93%); color: hsl(205 80% 32%); }
+.badge.t4 { background: hsl(40 80% 92%); color: hsl(35 80% 30%); }
+.badge.bench { background: var(--kite-500); color: #fff; }
+.badge.feat { background: hsl(45 90% 90%); color: hsl(40 90% 28%); }
+
+/* Filter pills */
+.pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px; }
+.pill {
+  font-size: 12.5px; font-weight: 500; padding: 6px 16px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--border); background: #fff; color: var(--muted);
+  transition: all .15s;
+}
+.pill.active { background: var(--kite-500); color: #fff; border-color: var(--kite-500); box-shadow: 0 0 0 3px rgba(18,183,106,.25); }
+.pill:hover:not(.active) { border-color: var(--kite-300); color: var(--kite-700); }
+
+/* Personas */
+.persona {
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--card);
+  padding: 18px 20px; margin: 16px 0; box-shadow: var(--shadow-card);
+}
+.persona .p-geo { font-family: var(--mono); font-size: 11px; color: var(--kite-600); text-transform: uppercase; letter-spacing: .08em; }
+.persona h3 { margin: 4px 0 10px; }
+.dl dt { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-top: 10px; }
+.dl dd { margin: 2px 0 0; font-size: 13.5px; }
+
+/* Roadmap / phase cards */
+.phase {
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--card);
+  padding: 18px 20px; margin: 12px 0; box-shadow: var(--shadow-card);
+  transition: border-color .15s, box-shadow .15s;
+}
+.phase:hover { border-color: rgba(18,183,106,.4); box-shadow: var(--shadow-pop); }
+.phase .days { font-family: var(--mono); font-size: 11.5px; color: var(--kite-600); font-weight: 700; }
+.phase ul { margin: 8px 0 0; padding-left: 20px; }
+.phase li { font-size: 13.5px; margin: 4px 0; }
+
+/* Chart card */
+.chart-card {
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--card);
+  padding: 20px 22px; margin: 18px 0; box-shadow: var(--shadow-card);
+}
+.chart-title { font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+.chart-card svg { display: block; width: 100%; height: auto; }
+.chart-legend { display: flex; flex-wrap: wrap; gap: 18px; font-size: 12px; color: var(--muted); margin-top: 10px; }
+.chart-legend .lg { display: inline-block; width: 24px; height: 0; vertical-align: middle; margin-right: 7px; }
+.lg-line { border-top: 3px solid var(--kite-500); border-radius: 2px; }
+.lg-dash { border-top: 2px dashed hsl(150 8% 55%); }
+
+/* Market selection */
+.market-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 18px 0 12px; }
+.market-card {
+  border: 1px solid var(--kite-100); border-radius: 1.25rem; padding: 20px 22px;
+  background: linear-gradient(135deg, #fff 0%, var(--kite-50) 100%);
+  box-shadow: var(--shadow-card);
+  transition: border-color .15s, box-shadow .15s;
+}
+.market-card:hover { border-color: var(--kite-300); box-shadow: var(--shadow-pop); }
+.market-card .m-name { font-family: var(--display); font-size: 18px; font-weight: 700; }
+.market-card .m-num { font-family: var(--display); font-size: 34px; font-weight: 700; color: var(--kite-700); line-height: 1.15; margin: 4px 0 2px; letter-spacing: -.01em; }
+.market-card .m-sub { font-size: 12px; color: var(--muted); }
+.market-card .m-rails { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; }
+.rail {
+  font-family: var(--mono); font-size: 10.5px; font-weight: 600; padding: 3px 10px; border-radius: 999px;
+  background: var(--kite-50); color: var(--kite-700); border: 1px solid var(--kite-200);
+}
+.split-bar {
+  display: flex; height: 34px; border-radius: 999px; overflow: hidden;
+  margin: 4px 0 20px; font-family: var(--mono); font-size: 11px; font-weight: 700;
+  box-shadow: var(--shadow-card);
+}
+.split-bar .seg { display: flex; align-items: center; justify-content: center; color: #fff; white-space: nowrap; }
+.split-bar .vn { background: var(--kite-500); }
+.split-bar .ph { background: var(--kite-300); color: var(--kite-900); }
+.reason {
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--card);
+  padding: 18px 20px; margin: 14px 0; box-shadow: var(--shadow-card);
+}
+.reason h4 { margin: 4px 0 8px; font-size: 15.5px; }
+.reason h4 .h-sub { font-weight: 400; color: var(--muted); font-size: 13px; }
+.reason p { font-size: 13.5px; color: hsl(150 12% 25%); margin-bottom: 10px; }
+.reason p:last-child { margin-bottom: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.chip {
+  font-size: 11px; font-family: var(--mono); background: var(--kite-50);
+  border: 1px solid var(--kite-100); border-radius: 999px; padding: 3px 10px; color: hsl(150 15% 30%);
+}
+.chip b { color: var(--kite-700); }
+
+/* Credentials / network (2.2) */
+.flags-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 20px; }
+.flagchip {
+  display: inline-flex; align-items: center; gap: 7px; font-family: var(--mono);
+  font-size: 11px; background: #fff; border: 1px solid var(--border);
+  border-radius: 999px; padding: 4px 12px 4px 6px; color: hsl(150 15% 30%);
+  box-shadow: var(--shadow-card);
+}
+.flagchip svg { width: 20px; height: 14px; border-radius: 2px; display: block; }
+.cred-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 18px 0; }
+.cred {
+  display: flex; gap: 14px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--card); padding: 18px 20px; box-shadow: var(--shadow-card);
+  transition: border-color .15s, box-shadow .15s;
+}
+.cred:hover { border-color: rgba(18,183,106,.4); box-shadow: var(--shadow-pop); }
+.cred .c-icon {
+  flex: 0 0 48px; width: 48px; height: 48px; border-radius: 999px;
+  background: var(--kite-50); color: var(--kite-600); border: 1px solid var(--kite-100);
+  display: flex; align-items: center; justify-content: center;
+}
+.cred .c-icon svg { width: 26px; height: 26px; }
+.cred .c-icon svg.flag { width: 30px; height: 21px; border-radius: 3px; }
+.cred h4 { margin: 1px 0 7px; font-size: 14.5px; }
+.cred p { font-size: 12.8px; color: hsl(150 12% 28%); margin: 0; }
+.cred .chips { margin-top: 9px; }
+.cred-stack { display: flex; flex-direction: column; gap: 14px; margin: 18px 0; }
+.lockin {
+  background: linear-gradient(135deg, var(--kite-50), hsl(150 55% 97%));
+  border-left: 3px solid var(--kite-500);
+  border-radius: 10px; padding: 9px 13px; font-size: 12.5px;
+  color: hsl(150 15% 25%); margin-top: 10px;
+}
+.lockin .lk-tag {
+  font-family: var(--mono); font-size: 10px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .08em; color: var(--kite-700);
+  display: block; margin-bottom: 2px;
+}
+.seg-count {
+  font-family: var(--mono); font-size: 10.5px; font-weight: 600;
+  color: var(--kite-700); background: var(--kite-100);
+  border-radius: 999px; padding: 3px 10px; white-space: nowrap;
+}
+
+/* Funnel (3.1) */
+.funnel {
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--card);
+  padding: 18px 20px; margin: 18px 0; box-shadow: var(--shadow-card);
+}
+.frow { display: flex; align-items: center; gap: 12px; padding: 4px 0; }
+.f-label { flex: 0 0 200px; font-size: 12px; color: hsl(150 15% 30%); line-height: 1.3; }
+.f-label b { font-size: 12.5px; color: var(--fg); }
+.f-track { flex: 1; min-width: 0; }
+.f-fill {
+  border-radius: 999px; padding: 5px 12px; font-family: var(--mono);
+  font-size: 11px; font-weight: 600; color: #fff; white-space: nowrap;
+  min-width: fit-content;
+}
+.f-fill.light { color: var(--kite-900); }
+.f-conv { flex: 0 0 90px; text-align: right; font-family: var(--mono); font-size: 11px; color: var(--muted); white-space: nowrap; }
+.f-flag {
+  display: inline-block; font-family: var(--mono); font-size: 9.5px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .06em; padding: 2px 8px;
+  border-radius: 999px; margin-left: 6px; vertical-align: middle;
+}
+.f-flag.warn { background: hsl(38 90% 90%); color: hsl(32 85% 30%); }
+.f-flag.star { background: var(--kite-500); color: #fff; }
+.funnel-cap { font-size: 11px; color: var(--muted); font-family: var(--mono); margin-top: 8px; }
+
+/* Channel split bars (3.2) */
+.chan-viz {
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--card);
+  padding: 18px 20px; margin: 18px 0; box-shadow: var(--shadow-card);
+}
+.chan-viz .cv-title { font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+.cvrow { display: flex; align-items: center; gap: 12px; padding: 4px 0; }
+.cv-label { flex: 0 0 200px; font-size: 12px; color: hsl(150 15% 30%); line-height: 1.3; }
+.cv-track { flex: 1; min-width: 0; }
+.cv-bar { display: flex; height: 22px; border-radius: 999px; overflow: hidden; min-width: 30px; }
+.cv-seg.vn { background: var(--kite-500); }
+.cv-seg.ph { background: var(--kite-300); }
+.cv-total { flex: 0 0 90px; text-align: right; font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--fg); white-space: nowrap; }
+
+/* Channel playbooks (section 4) */
+.ch-card {
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--card);
+  padding: 18px 22px; margin: 14px 0; box-shadow: var(--shadow-card);
+  transition: border-color .15s, box-shadow .15s;
+}
+.ch-card:hover { border-color: rgba(18,183,106,.4); box-shadow: var(--shadow-pop); }
+.ch-head { margin-bottom: 4px; }
+.ch-head h4 { margin: 4px 0 2px; font-size: 15.5px; }
+.ch-row { display: flex; gap: 14px; padding: 8px 0; border-top: 1px dashed var(--border); }
+.ch-k {
+  flex: 0 0 175px; font-family: var(--mono); font-size: 10px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding-top: 2px;
+}
+.ch-row p { margin: 0; font-size: 13px; color: hsl(150 12% 25%); }
+
+/* Weekly sprint bars (6.2) */
+.wk-chart {
+  display: flex; align-items: stretch; gap: 8px; height: 150px;
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--card);
+  padding: 18px 18px 8px; margin: 18px 0; box-shadow: var(--shadow-card);
+}
+.wk { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-width: 0; }
+.wk-v { font-family: var(--mono); font-size: 9.5px; font-weight: 700; color: var(--kite-700); white-space: nowrap; }
+.wk-b {
+  width: 100%; max-width: 40px; border-radius: 8px 8px 0 0; margin-top: 3px;
+  background: linear-gradient(180deg, var(--kite-400), var(--kite-600)); min-height: 3px;
+}
+.wk-l { font-family: var(--mono); font-size: 10px; color: var(--muted); margin-top: 6px; }
+
+/* Powered-by strip */
+.powered { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; padding: 14px 0; margin: 8px 0 4px; border-top: 1px dashed var(--border); border-bottom: 1px dashed var(--border); }
+.powered span { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.powered img { height: 18px; opacity: .8; }
+
+/* Buttons — kiteapp.xyz pill CTA with green ring + shimmer */
+.btn-row { display: flex; gap: 10px; margin: 18px 0 8px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 600;
+  padding: 9px 20px; border-radius: 12px; text-decoration: none; border: 1px solid var(--border);
+  transition: all .15s;
+}
+.btn.solid {
+  position: relative; overflow: hidden;
+  background: var(--kite-500); color: #fff; border-color: var(--kite-300);
+  box-shadow: 0 0 0 3px rgba(18,183,106,.3);
+}
+.btn.solid::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.5) 50%, transparent 65%);
+  transform: translateX(-120%); animation: btn-sheen 3s ease-in-out infinite;
+}
+@keyframes btn-sheen { 0% { transform: translateX(-130%); } 55%, 100% { transform: translateX(130%); } }
+.btn.solid:hover { background: var(--kite-600); text-decoration: none; }
+.btn.ghost { background: #fff; color: var(--fg); box-shadow: var(--shadow-card); }
+.btn.ghost:hover { border-color: var(--kite-300); color: var(--kite-700); text-decoration: none; }
+
+/* Footer */
+.doc-footer {
+  margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--border);
+  font-size: 12px; color: var(--muted); line-height: 1.6;
+}
+.doc-footer p { margin-bottom: 10px; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 860px) {
+  .sidebar { transform: translateX(-100%); transition: transform .2s; z-index: 60; background: #fff; }
+  .sidebar.open { transform: none; box-shadow: 4px 0 24px rgba(4,60,28,.12); }
+  .menu-btn { display: block; }
+  .content { margin-left: 0; max-width: 100%; padding: 28px 20px 64px; }
+  .topbar .doc-title { display: none; }
+}
+@media (max-width: 700px) {
+  .frow { flex-wrap: wrap; }
+  .f-label { flex-basis: 100%; }
+  .cvrow { flex-wrap: wrap; }
+  .cv-label { flex-basis: 100%; }
+  .ch-row { flex-direction: column; gap: 2px; }
+  .ch-k { flex-basis: auto; }
+}
+@media (max-width: 640px) {
+  .market-cards { grid-template-columns: 1fr; }
+  .cred-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">&#9776;</button>
+  <img src="/kite-logo.svg" alt="Kite">
+  <div class="doc-title"><b>GTM Strategy</b> &middot; The Road to 20,000 Activated Users</div>
+  <div class="spacer"></div>
+  <span class="version-badge">v1.0 &middot; Internal</span>
+</header>
+
+<div class="shell">
+
+  <!-- ============ LEFT SIDEBAR ============ -->
+  <nav class="sidebar" id="sidebar">
+    <div class="nav-label">Getting Started</div>
+    <a class="nav-link" href="#overview">Overview</a>
+
+    <div class="nav-label">Strategy</div>
+    <a class="nav-link" href="#executive-summary">1. Executive Summary</a>
+    <a class="nav-link sub" href="#sprint-metrics">Headline Metrics</a>
+    <a class="nav-link" href="#market-selection">2. Market Selection</a>
+    <a class="nav-link sub" href="#market-prioritization">2.1 Prioritization &amp; Why</a>
+    <a class="nav-link sub" href="#market-network">2.2 Network &amp; Understanding</a>
+    <a class="nav-link sub" href="#target-distribution">2.3 Target Distribution</a>
+    <a class="nav-link sub" href="#competitive-advantage">2.4 Competitive Advantage</a>
+    <a class="nav-link sub" href="#customer-segments">2.5 Customer Segments</a>
+
+    <div class="nav-label">Execution Model</div>
+    <a class="nav-link" href="#funnel-model">3. Funnel &amp; TPV Model</a>
+    <a class="nav-link sub" href="#e2e-funnel">3.1 End-to-End Funnel</a>
+    <a class="nav-link sub" href="#channel-breakdown">3.2 Channel Breakdown</a>
+    <a class="nav-link sub" href="#bottlenecks">3.3 Bottlenecks</a>
+    <a class="nav-link sub" href="#tpv-model">3.4 Spend, ATV &amp; TPV</a>
+    <a class="nav-link" href="#channel-strategy">4. Distribution &amp; Channels</a>
+    <a class="nav-link sub" href="#incentive-arch">Incentive Architecture</a>
+    <a class="nav-link sub" href="#channel-summary">Channel Summary</a>
+    <a class="nav-link sub" href="#channel-playbooks">Channel Playbooks</a>
+    <a class="nav-link" href="#budget-economics">5. Budget &amp; Economics</a>
+    <a class="nav-link sub" href="#budget-allocation">5.1 Budget Allocation</a>
+    <a class="nav-link sub" href="#unit-economics">5.2 Unit Economics</a>
+    <a class="nav-link sub" href="#channel-gates">5.3 Validation Gates</a>
+    <a class="nav-link sub" href="#cac-optimization">5.4 CAC Optimization</a>
+    <a class="nav-link sub" href="#fraud-prevention">5.5 Fraud Prevention</a>
+    <a class="nav-link sub" href="#incremental-budget">5.6 Scale to 100K</a>
+    <a class="nav-link" href="#execution-plan">6. Execution &amp; Scale-Up</a>
+    <a class="nav-link sub" href="#execution-split">6.1 Execution Split</a>
+    <a class="nav-link sub" href="#phase-1">6.2 Phase 1: First 60 Days</a>
+    <a class="nav-link sub" href="#phase-2">6.3 Phase 2: 100K Scale-Up</a>
+    <a class="nav-link sub" href="#dependencies">6.4 Dependencies</a>
+
+    <div class="nav-label">Appendix</div>
+    <a class="nav-link" href="#assumptions-risks">7. Assumptions &amp; Risks</a>
+    <a class="nav-link sub" href="#assumptions">7.1 Key Assumptions</a>
+    <a class="nav-link sub" href="#risk-register">7.2 Risk Register</a>
+  </nav>
+
+  <!-- ============ MAIN CONTENT ============ -->
+  <main class="content">
+    <div class="content-inner">
+
+      <div class="breadcrumb">Docs / <span>Kite GTM Strategy</span></div>
+
+      <!-- ======== OVERVIEW ======== -->
+      <section id="overview">
+        <div class="kicker">60-Day Go-To-Market Strategy</div>
+        <h1>Kite Go-To-Market Strategy: The Road to 20,000 Activated Users</h1>
+      </section>
+
+      <!-- ======== 1. EXECUTIVE SUMMARY ======== -->
+      <section id="executive-summary">
+        <h2><a class="anchor" href="#executive-summary">1. Executive Summary &amp; Core Thesis</a></h2>
+        <ul>
+          <li><strong>The Objective:</strong> Acquire <strong>20,000 activated users</strong> in 60 days from a zero-userbase as the sole acquisition owner, and establish a repeatable growth engine capable of reaching <strong>100,000 cumulative activated users</strong> by Month 4.</li>
+          <li><strong>The Core Bet:</strong> Concentrate 100% of Phase 1 execution on <strong>Vietnam</strong> (11,500 users / 57.5%) and the <strong>Philippines</strong> (8,500 users / 42.5%). Both markets offer live dual-rail overlap (Visa Card + VietQR / QR Ph), high stablecoin and remote-work USD spend demand, heavy inbound APAC traveler volume, and significantly lower guerrilla campaign costs than Singapore, Australia, Japan, or South Korea.</li>
+        </ul>
+
+        <h3 id="sprint-metrics"><a class="anchor" href="#sprint-metrics">60-Day Sprint Headline Metrics</a></h3>
+        <div class="stats">
+          <div class="stat"><div class="k">Direct GTM Spend</div><div class="v">$100,000</div><div class="d">$5.10 Direct Marketing CAC</div></div>
+          <div class="stat"><div class="k">60-Day Cumulative Card TPV</div><div class="v">$6.73M</div><div class="d">$7.65M/mo Day-60 run rate &middot; $91.7M annualized</div></div>
+          <div class="stat"><div class="k">VietQR / QR Ph Volume</div><div class="v">~$2.41M/mo</div><div class="d">Additional non-card upside</div></div>
+          <div class="stat"><div class="k">Idle Stablecoin Float</div><div class="v">~$7.88M</div><div class="d">Priming Month 3 yield strategies</div></div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-title">Card TPV &mdash; Monthly Run Rate vs. Break-Even</div>
+          <svg id="tpvChart" viewBox="0 0 720 300" role="img" aria-label="Card TPV monthly run rate crossing the break-even threshold at Week 6"></svg>
+          <div class="chart-legend">
+            <span><i class="lg lg-line"></i>Monthly card TPV run rate</span>
+            <span><i class="lg lg-dash"></i>Issuer-minimum break-even (~$3M/mo)</span>
+          </div>
+        </div>
+        <p class="muted" style="font-size:13px">Clears the ~$3M/month issuer-minimum break-even threshold by Week 6.</p>
+      </section>
+
+      <!-- ======== 2. MARKET SELECTION ======== -->
+      <section id="market-selection">
+        <div class="kicker">Market Selection</div>
+        <h2><a class="anchor" href="#market-selection">2. Market Selection</a></h2>
+
+        <h3 id="market-prioritization"><a class="anchor" href="#market-prioritization">2.1 Which Markets Would I Prioritize and Why?</a></h3>
+        <p>Out of Kite&rsquo;s nine live card markets, I prioritize <strong>Vietnam</strong> (11,500 target) and the <strong>Philippines</strong> (8,500 target) for Phase 1:</p>
+
+        <div class="market-cards">
+          <div class="market-card">
+            <div class="m-name">Vietnam</div>
+            <div class="m-num">11,500</div>
+            <div class="m-sub">target users &middot; 57.5% of Phase 1</div>
+            <div class="m-rails"><span class="rail">Visa Card</span><span class="rail">VietQR</span></div>
+          </div>
+          <div class="market-card">
+            <div class="m-name">Philippines</div>
+            <div class="m-num">8,500</div>
+            <div class="m-sub">target users &middot; 42.5% of Phase 1</div>
+            <div class="m-rails"><span class="rail">Visa Card</span><span class="rail">QR Ph</span></div>
+          </div>
+        </div>
+        <div class="split-bar">
+          <div class="seg vn" style="width:57.5%">VN &middot; 57.5%</div>
+          <div class="seg ph" style="width:42.5%">PH &middot; 42.5%</div>
+        </div>
+
+        <div class="reason">
+          <h4>Heavy Inbound APAC Traveler Flow <span class="h-sub">(Indirect Regional Reach)</span></h4>
+          <p>Vietnam welcomed <strong>19.5 million international arrivals</strong> in the first ten months of 2026 (up 13.8% YoY, with strong volume from South Korea and Taiwan), and the Philippines surpassed <strong>5 million foreign arrivals</strong> over the same period (up ~15% YoY, led by South Korea, Japan, and Australia). Pairing local VN/PH touchpoints with pre-flight travel guides allows us to acquire eligible, crypto-familiar regional travelers inside Vietnam and the Philippines and carry them back into other APAC markets&mdash;building indirect regional expansion without launching nine countries cold on Day 1.</p>
+          <div class="chips">
+            <span class="chip"><b>19.5M</b> VN arrivals &middot; +13.8% YoY</span>
+            <span class="chip"><b>5M+</b> PH arrivals &middot; +15% YoY</span>
+            <span class="chip">Top sources: KR &middot; TW &middot; JP &middot; AU</span>
+          </div>
+        </div>
+
+        <div class="reason">
+          <h4>Strong Stablecoin &amp; Remote-Work Demand</h4>
+          <p>Both markets have active grassroots crypto adoption and massive communities of remote freelancers, VAs, developers, and digital agencies earning or holding USDC/USDT who feel acute pain around Payoneer/PayPal FX leakage, P2P bank friction, and recurring USD software billing.</p>
+          <div class="chips">
+            <span class="chip">Grassroots crypto adoption</span>
+            <span class="chip">USDC / USDT earners</span>
+            <span class="chip">PayPal &amp; Payoneer FX pain</span>
+          </div>
+        </div>
+
+        <div class="reason">
+          <h4>Lower Campaign Costs &amp; High Maneuverability</h4>
+          <p>Compared to pricier APAC markets (Singapore, Australia, South Korea, Japan), running lean guerrilla campaigns in Vietnam and the Philippines requires far less capital. It enables a solo owner on a tight budget to test fast, iterate messaging in real time, and stretch every dollar without heavy fixed overhead.</p>
+          <div class="chips">
+            <span class="chip">vs. SG &middot; AU &middot; KR &middot; JP</span>
+            <span class="chip">Lean guerrilla spend</span>
+            <span class="chip">Fast iteration</span>
+          </div>
+        </div>
+
+        <h3 id="market-network"><a class="anchor" href="#market-network">2.2 What Is My Existing Network and Understanding of These Markets?</a></h3>
+
+        <div class="flags-row">
+          <span class="flagchip"><svg viewBox="0 0 28 20"><rect width="28" height="20" rx="3" fill="#DA251D"/><path fill="#FF0" d="M14 4l1.6 4.4h4.5l-3.6 2.7 1.4 4.4-3.9-2.7-3.9 2.7 1.4-4.4-3.6-2.7h4.5z"/></svg>4 yrs lived &amp; worked &middot; Vietnam</span>
+          <span class="flagchip"><svg viewBox="0 0 28 20"><rect width="28" height="20" rx="3" fill="#0038A8"/><path d="M0 10h28v7a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3z" fill="#CE1126"/><path d="M0 0v20L10.5 10z" fill="#fff"/><circle cx="4.2" cy="10" r="1.7" fill="#FCD116"/></svg>6 mo &middot; Para&ntilde;aque, Manila, Palawan</span>
+          <span class="flagchip"><svg viewBox="0 0 28 20"><rect width="28" height="20" rx="3" fill="#032EA1"/><rect y="5" width="28" height="10" fill="#E00025"/></svg>Currently based &middot; Cambodia</span>
+          <span class="flagchip"><svg viewBox="0 0 28 20" fill="none" stroke="#7a8a80" stroke-width="1.6"><circle cx="14" cy="5.5" r="2.5"/><circle cx="5.5" cy="17.5" r="2.5"/><circle cx="22.5" cy="17.5" r="2.5"/><path d="M12.5 7.5 7 15.5M15.5 7.5 21 15.5M8 17.5h12"/></svg>SEA builders &amp; crypto communities</span>
+        </div>
+
+        <div class="cred-grid">
+          <div class="cred">
+            <div class="c-icon"><svg class="flag" viewBox="0 0 28 20"><rect width="28" height="20" rx="3" fill="#DA251D"/><path fill="#FF0" d="M14 4l1.6 4.4h4.5l-3.6 2.7 1.4 4.4-3.9-2.7-3.9 2.7 1.4-4.4-3.6-2.7h4.5z"/></svg></div>
+            <div>
+              <h4>Direct Roots &amp; Creator Network in Vietnam</h4>
+              <p>Lived and worked in Vietnam for four years; currently just across the border in Cambodia. While building my own Vietnam digital &amp; influencer agency (Troi Oi, $200K Year-1 revenue), I built a trusted network of local creators, media buyers, and community leads I can activate quickly on performance-based deals instead of expensive retainers.</p>
+              <div class="chips">
+                <span class="chip"><b>Troi Oi</b> &middot; $200K Y1 revenue</span>
+                <span class="chip">Creators + media buyers on performance deals</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="cred">
+            <div class="c-icon"><svg class="flag" viewBox="0 0 28 20"><rect width="28" height="20" rx="3" fill="#0038A8"/><path d="M0 10h28v7a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3z" fill="#CE1126"/><path d="M0 0v20L10.5 10z" fill="#fff"/><circle cx="4.2" cy="10" r="1.7" fill="#FCD116"/></svg></div>
+            <div>
+              <h4>Firsthand Cultural Ties to the Philippines</h4>
+              <p>Grew up with a Filipino community, speak basic Tagalog, and lived in Para&ntilde;aque, Manila, and Palawan for six months. That firsthand familiarity makes it much easier to build genuine trust with Filipino VA coaches, freelancers, and local creators&mdash;and to spot what messaging actually resonates on the ground.</p>
+              <div class="chips">
+                <span class="chip">Basic Tagalog</span>
+                <span class="chip">6 mo on the ground</span>
+                <span class="chip">VA coaches &amp; creators</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="cred">
+            <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M10.4 7.1 6.4 15.7M13.6 7.1l4 8.6M7.5 18h9"/></svg></div>
+            <div>
+              <h4>Access to SEA Builders, Freelancers &amp; Crypto Communities</h4>
+              <p>Through leading Thamada Labs (a local tech and creator community) and running growth for crypto companies like CoinCola and Souni, I have direct connections to Southeast Asian developers, remote agencies, VA groups, and crypto communities across both Vietnam and the Philippines.</p>
+              <div class="chips">
+                <span class="chip"><b>Thamada Labs</b> lead</span>
+                <span class="chip">Growth: CoinCola &middot; Souni</span>
+                <span class="chip">Dev, agency &amp; VA groups</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="cred">
+            <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3z"/></svg></div>
+            <div>
+              <h4>Real-World Understanding of Local Payments &amp; Rules</h4>
+              <p>Active crypto user since 2017 with 1,400+ peer-to-peer trades&mdash;I know how people here actually move money. Locals already have easy, free QR apps for daily spending; the real pain is felt by remote workers, freelancers, and regional travelers dealing with high PayPal/Payoneer fees, bank friction, and local crypto transfer roadblocks.</p>
+              <div class="chips">
+                <span class="chip">Crypto since <b>2017</b></span>
+                <span class="chip"><b>1,400+</b> P2P trades</span>
+                <span class="chip">Vietnamese + basic Tagalog</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h3 id="target-distribution"><a class="anchor" href="#target-distribution">2.3 How Would I Distribute the 20,000-User Target Across These Markets?</a></h3>
+        <p>As an early-stage startup, spreading thin across nine markets is a recipe for failure. Phase 1 concentrates <strong>100% of execution</strong> on Vietnam and the Philippines using a <strong>57.5% / 42.5% split</strong>:</p>
+
+        <div class="table-wrap">
+        <table style="min-width:0">
+          <thead>
+            <tr><th>Market</th><th>60-Day Target</th><th>Share</th><th>Primary Acquisition Mix (Days 1&ndash;60)</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><div class="cell-title" style="display:flex;align-items:center;gap:8px"><svg viewBox="0 0 28 20" style="width:22px;height:16px;border-radius:2px"><rect width="28" height="20" rx="3" fill="#DA251D"/><path fill="#FF0" d="M14 4l1.6 4.4h4.5l-3.6 2.7 1.4 4.4-3.9-2.7-3.9 2.7 1.4-4.4-3.6-2.7h4.5z"/></svg>Vietnam</div></td>
+              <td><strong>11,500</strong></td>
+              <td><span class="badge t1">57.5%</span></td>
+              <td>Remote tech/AI builders &amp; agency leads (Decree 284-compliant USD SaaS/AI angle), PPV UGC creators, and inbound APAC travelers scanning VietQR.</td>
+            </tr>
+            <tr>
+              <td><div class="cell-title" style="display:flex;align-items:center;gap:8px"><svg viewBox="0 0 28 20" style="width:22px;height:16px;border-radius:2px"><rect width="28" height="20" rx="3" fill="#0038A8"/><path d="M0 10h28v7a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3z" fill="#CE1126"/><path d="M0 0v20L10.5 10z" fill="#fff"/><circle cx="4.2" cy="10" r="1.7" fill="#FCD116"/></svg>Philippines</div></td>
+              <td><strong>8,500</strong></td>
+              <td><span class="badge t2">42.5%</span></td>
+              <td>Remote VAs, freelancers &amp; online agencies (solving Payoneer/PayPal fee leaks + routing around Coins.ph&rsquo;s Nov 19 self-custody transfer halt), VA coach syndicates, and QR Ph/travel users.</td>
+            </tr>
+            <tr class="bench">
+              <td><div class="cell-title">Total</div></td>
+              <td><strong>20,000</strong></td>
+              <td><span class="badge bench">100%</span></td>
+              <td>~5,500 in Month 1 (setup, creator seeding, syndicate blitz) &rarr; ~14,500 in Month 2 (Tier-2 KOC flywheel, funnel rescue, targeted Spark/Search amplification).</td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+
+        <h3 id="competitive-advantage"><a class="anchor" href="#competitive-advantage">2.4 What Gives Me a Competitive Advantage in Acquiring Users in Vietnam &amp; the Philippines?</a></h3>
+        <p>While Section 2.2 covers my background and existing network, my actual competitive advantage as a solo acquisition owner comes down to <strong>execution speed</strong>, <strong>local fluency</strong>, and <strong>zero-to-one operator discipline</strong>:</p>
+
+        <div class="cred-stack">
+          <div class="cred">
+            <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 6 3 12l5 6M16 6l5 6-5 6"/></svg></div>
+            <div>
+              <h4>Full-Stack Solo Execution (Zero Engineering Bottlenecks)</h4>
+              <p>Most growth marketers wait weeks for product or engineering teams to build landing pages, calculators, or tracking flows. I personally build and ship&mdash;vibe-coding the three localized fee/FX calculators in Week 1, wiring up Claude outbound automation, and running live Day-1 BIN checkout tests myself. That turns a 4-week agency timeline into a 72-hour launch.</p>
+              <div class="chips">
+                <span class="chip"><b>72-hour</b> launch cycles</span>
+                <span class="chip">3 localized calculators &middot; Week 1</span>
+                <span class="chip">Claude outbound automation</span>
+                <span class="chip">Day-1 BIN checkout tests</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="cred">
+            <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.3-7-11a7 7 0 0 1 14 0c0 4.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+            <div>
+              <h4>Direct Boots-on-the-Ground Proximity &amp; Language Fluency</h4>
+              <p>Operating directly from Southeast Asia along the Cambodia&ndash;Vietnam corridor&mdash;and speaking Vietnamese and basic Tagalog alongside English and French&mdash;lets me recruit, negotiate with, and vet local creators, dev agencies, and ambassadors directly. I bypass local agency markups, translation lag, and time-zone friction, iterating on creative hooks and partner deals in real time.</p>
+              <div class="chips">
+                <span class="chip">Cambodia&ndash;Vietnam corridor</span>
+                <span class="chip">VI &middot; TL &middot; EN &middot; FR</span>
+                <span class="chip">Zero agency markup</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="cred">
+            <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg></div>
+            <div>
+              <h4>Battle-Tested SEA Creator &amp; Growth Playbooks</h4>
+              <p>Having built a Vietnam digital and influencer agency from scratch (Troi Oi, $200K Year-1 revenue) and scaled high-velocity crypto and SaaS funnels (CoinCola P2P expansion, Castr $40K&rarr;$450K MRR, Souni 100K+ community in 90 days), I already know which SEA creator structures actually convert to funded wallets&mdash;and which ones burn budget on vanity views and bonus farmers.</p>
+              <div class="chips">
+                <span class="chip"><b>Troi Oi</b> $200K Y1</span>
+                <span class="chip"><b>Castr</b> $40K&rarr;$450K MRR</span>
+                <span class="chip"><b>Souni</b> 100K in 90d</span>
+                <span class="chip"><b>CoinCola</b> P2P expansion</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="cred">
+            <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M8.5 9.5h7M8.5 12h7M8.5 14.5h5"/></svg></div>
+            <div>
+              <h4>Lived Crypto-Native Fluency (Not Theoretical)</h4>
+              <p>As an active crypto trader since 2017 with 1,400+ P2P transactions and hands-on DeFi/perps experience, I have personally dealt with TRC-20 gas habits, P2P bank friction, self-custody on-ramp blocks, and virtual card declines. That lived context lets me write zero-fluff onboarding guides and speak credibly inside stablecoin and remote-builder communities.</p>
+              <div class="chips">
+                <span class="chip">Since <b>2017</b></span>
+                <span class="chip"><b>1,400+</b> P2P txns</span>
+                <span class="chip">TRC-20 &middot; DeFi &middot; perps</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="cred">
+            <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l8 3v6c0 5-3.5 9.5-8 11-4.5-1.5-8-6-8-11V5z"/><path d="M12 8v8M14.5 9.5c-.8-1-4.2-1-4.2.6 0 2 5 .8 5 2.9 0 1.6-3.5 1.6-4.3.5"/></svg></div>
+            <div>
+              <h4>Founder-Level Capital Discipline</h4>
+              <p>Because I operate like a founder rather than a corporate marketer, I treat Kite&rsquo;s runway&mdash;especially the Cashback Programs and Sumsub KYC burn&mdash;as my own cash. I structure spend-gated affiliate payouts, 30-day holds, and strict compliance guardrails upfront so every dollar acquires genuine $50+ recurring spenders rather than empty installs.</p>
+              <div class="chips">
+                <span class="chip">Spend-gated payouts</span>
+                <span class="chip">30-day holds</span>
+                <span class="chip">$50+ spenders, not installs</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h3 id="customer-segments"><a class="anchor" href="#customer-segments">2.5 Customer Segments to Prioritize for Frequency, Ticket Size &amp; Sustained Spend</a></h3>
+        <p>To avoid 20,000 one-and-done $50 users, outreach and incentives are weighted toward segments with <strong>recurring monthly USD bills</strong>, <strong>cross-border cashflows</strong>, or <strong>concentrated travel spend</strong>:</p>
+
+        <div class="cred-stack">
+          <div class="cred">
+            <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div>
+            <div>
+              <h4>Remote Tech Builders, AI Power Users &amp; Digital Agencies</h4>
+              <p><strong>Why they spend more &amp; stay longer:</strong> Developers, AI builders, founders, and agency operators pay recurring monthly USD bills (Claude, Cursor, Midjourney, Figma, AWS, Hostinger) and travel regionally.</p>
+              <div class="lockin"><span class="lk-tag">Habit lock-in</span>Anchor messaging on recurring USD tool savings and gate higher-tier perks (5% AI cashback, capped at $10/mo) behind $150+/month across 3+ settled transactions.</div>
+            </div>
+          </div>
+
+          <div class="cred">
+            <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg></div>
+            <div>
+              <h4>Direct-Client Freelancers, Senior VAs &amp; Remote Ops Pros</h4>
+              <p><strong>Why they spend more &amp; stay longer:</strong> VAs, bookkeepers, and remote specialists earning from overseas clients face steep Payoneer/PayPal FX drag and routinely pay for software, team tools, and living expenses.</p>
+              <div class="lockin"><span class="lk-tag">Habit lock-in</span>Partner with VA coaches using a Direct-Client USDC Invoice &amp; Funding Kit and reward partners on Month-3 active retention ($100+ spend) rather than raw sign-ups.</div>
+            </div>
+          </div>
+
+          <div class="cred">
+            <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></div>
+            <div>
+              <h4>Inbound APAC Travelers &amp; Digital Nomads <span class="seg-count">~4,000 across VN &amp; PH</span></h4>
+              <p><strong>Why they drive quick activation &amp; FX margin:</strong> Travelers book flights, stays, eSIMs, and daily meals/transport in concentrated bursts&mdash;clearing $50 rapidly and generating higher non-USD FX/QR revenue per dollar spent.</p>
+              <div class="lockin"><span class="lk-tag">Habit lock-in</span>Target pre-trip planners (Dcard/PTT, OzBargain, Naver cafes) and select hostel/coliving hubs with travel checklists, eSIM/booking perks, and QR Scan &amp; Pay demos.</div>
+            </div>
+          </div>
+
+          <div class="cred">
+            <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 16V4M7 4 3 8m4-4 4 4M17 8v12m0 0 4-4m-4 4-4-4"/></svg></div>
+            <div>
+              <h4>Crypto-Literate Online Spenders &amp; P2P Users <span class="seg-count">~2,000 across VN &amp; PH</span></h4>
+              <p><strong>Why they matter (with guardrails):</strong> Already hold stablecoins and understand self-custody, though prone to bonus-farming if unfiltered.</p>
+              <div class="lockin"><span class="lk-tag">Habit lock-in</span>Require &ge;2 real non-quasi-cash merchants for perks, block quasi-cash MCCs, and guide them to low-fee EVM rails.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======== 3. ACQUISITION FUNNEL & TPV MODEL ======== -->
+      <section id="funnel-model">
+        <div class="kicker">Acquisition Funnel &amp; TPV Model</div>
+        <h2><a class="anchor" href="#funnel-model">3. Acquisition Funnel &amp; TPV Model</a></h2>
+
+        <h3 id="e2e-funnel"><a class="anchor" href="#e2e-funnel">3.1 Overall End-to-End Funnel (Reach to Sustained Usage)</a></h3>
+
+        <div class="funnel">
+          <div class="frow">
+            <div class="f-label"><b>1. Initial Reach</b>Impressions</div>
+            <div class="f-track"><div class="f-fill light" style="width:100%;background:hsl(152 55% 80%)">4,004,186</div></div>
+            <div class="f-conv">&mdash;</div>
+          </div>
+          <div class="frow">
+            <div class="f-label"><b>2. Clicks / Landing Visits</b></div>
+            <div class="f-track"><div class="f-fill light" style="width:42%;background:hsl(152 55% 70%)">120,627</div></div>
+            <div class="f-conv">3.01% CTR</div>
+          </div>
+          <div class="frow">
+            <div class="f-label"><b>3. App Installs</b></div>
+            <div class="f-track"><div class="f-fill light" style="width:30%;background:hsl(152 60% 58%)">59,000</div></div>
+            <div class="f-conv">48.9%</div>
+          </div>
+          <div class="frow">
+            <div class="f-label"><b>4. KYC Attempts</b><span class="f-flag warn">Cost Gate</span></div>
+            <div class="f-track"><div class="f-fill" style="width:24%;background:hsl(152 65% 50%)">41,320</div></div>
+            <div class="f-conv">70.0%</div>
+          </div>
+          <div class="frow">
+            <div class="f-label"><b>5. KYC Approved</b></div>
+            <div class="f-track"><div class="f-fill" style="width:22%;background:hsl(152 70% 44%)">36,295</div></div>
+            <div class="f-conv">87.8%</div>
+          </div>
+          <div class="frow">
+            <div class="f-label"><b>6. Wallet Funded ($50+)</b><span class="f-flag warn">Friction Point</span></div>
+            <div class="f-track"><div class="f-fill" style="width:15%;background:hsl(152 75% 38%)">24,601</div></div>
+            <div class="f-conv">67.8%</div>
+          </div>
+          <div class="frow">
+            <div class="f-label"><b>7. Card Topped Up ($50+)</b></div>
+            <div class="f-track"><div class="f-fill" style="width:13%;background:hsl(152 80% 32%)">21,568</div></div>
+            <div class="f-conv">87.7%</div>
+          </div>
+          <div class="frow">
+            <div class="f-label"><b>8. Activated ($50+ Spend)</b><span class="f-flag star">North Star</span></div>
+            <div class="f-track"><div class="f-fill" style="width:12%;background:hsl(152 89% 26%)">20,000</div></div>
+            <div class="f-conv">92.7%</div>
+          </div>
+          <div class="funnel-cap">Bar widths use a logarithmic scale &mdash; reach (4.0M) to activated (20K) spans ~200&times;.</div>
+        </div>
+
+        <div class="table-wrap">
+        <table style="min-width:0">
+          <thead>
+            <tr><th>Funnel Stage</th><th>60-Day Volume</th><th>Stage Conversion</th><th>Operational Focus &amp; Early-Startup Guardrail</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>1. Initial Reach (Impressions)</strong></td><td>4,004,186</td><td>&mdash;</td><td>Proof-of-spend UGC, VA/dev communities, travel forums, and calculators.</td></tr>
+            <tr><td><strong>2. Clicks / Landing Visits</strong></td><td>120,627</td><td>3.01% CTR</td><td>High-intent hooks (0% USD SaaS spend, Payoneer savings, VietQR/QR Ph).</td></tr>
+            <tr><td><strong>3. App Installs</strong></td><td>59,000</td><td>48.9%</td><td>Instant $0 virtual Visa card (no $10 paywall like RedotPay).</td></tr>
+            <tr><td><strong>4. KYC Attempts</strong></td><td>41,320</td><td>70.0%</td><td><strong>Cost Gate:</strong> Pre-qualify intent before KYC to control $3.50/attempt Sumsub fees.</td></tr>
+            <tr><td><strong>5. KYC Approved</strong></td><td>36,295</td><td>87.8%</td><td>Fast biometric eKYC + automated post-KYC device/wallet clustering.</td></tr>
+            <tr><td><strong>6. Wallet Funded ($50+)</strong></td><td>24,601</td><td>67.8%</td><td><strong>Primary Friction Point:</strong> Solved via PH Coins.ph Router &amp; VN EVM Selector.</td></tr>
+            <tr><td><strong>7. Card Topped Up ($50+)</strong></td><td>21,568</td><td>87.7%</td><td>0% stablecoin-to-card top-up fee removes friction.</td></tr>
+            <tr class="bench"><td><strong>8. Activated ($50+ Spend)</strong></td><td><strong>20,000</strong></td><td>92.7%</td><td><strong>North Star:</strong> Must settle $50+ across &ge;2 non-quasi-cash merchants to unlock FX Pass.</td></tr>
+          </tbody>
+        </table>
+        </div>
+
+        <h3 id="channel-breakdown"><a class="anchor" href="#channel-breakdown">3.2 Bottom-Up Channel Breakdown (60-Day Sprint)</a></h3>
+
+        <div class="chan-viz">
+          <div class="cv-title">Activated users by channel &mdash; VN vs PH split</div>
+          <div class="cvrow">
+            <div class="cv-label">1. PPV UGC &amp; Micro-KOC Ladder</div>
+            <div class="cv-track"><div class="cv-bar" style="width:92%"><div class="cv-seg vn" style="width:58.2%"></div><div class="cv-seg ph" style="width:41.8%"></div></div></div>
+            <div class="cv-total">5,500</div>
+          </div>
+          <div class="cvrow">
+            <div class="cv-label">2. Freelancer, VA &amp; Dev Syndicates</div>
+            <div class="cv-track"><div class="cv-bar" style="width:100%"><div class="cv-seg vn" style="width:41.7%"></div><div class="cv-seg ph" style="width:58.3%"></div></div></div>
+            <div class="cv-total">6,000</div>
+          </div>
+          <div class="cvrow">
+            <div class="cv-label">3. Lean Ambassadors (2&ndash;3) &amp; Perks</div>
+            <div class="cv-track"><div class="cv-bar" style="width:58%"><div class="cv-seg vn" style="width:65.7%"></div><div class="cv-seg ph" style="width:34.3%"></div></div></div>
+            <div class="cv-total">3,500</div>
+          </div>
+          <div class="cvrow">
+            <div class="cv-label">4. Expats Hubs &amp; Inbound Travel QR</div>
+            <div class="cv-track"><div class="cv-bar" style="width:42%"><div class="cv-seg vn" style="width:68%"></div><div class="cv-seg ph" style="width:32%"></div></div></div>
+            <div class="cv-total">2,500</div>
+          </div>
+          <div class="cvrow">
+            <div class="cv-label">5. Month-2 Paid (Spark &amp; Search)</div>
+            <div class="cv-track"><div class="cv-bar" style="width:42%"><div class="cv-seg vn" style="width:72%"></div><div class="cv-seg ph" style="width:28%"></div></div></div>
+            <div class="cv-total">2,500</div>
+          </div>
+          <div class="chart-legend">
+            <span><i class="lg lg-line" style="border-color:hsl(152 89% 39%)"></i>Vietnam</span>
+            <span><i class="lg lg-line" style="border-color:hsl(152 55% 70%)"></i>Philippines</span>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+        <table style="min-width:1150px">
+          <thead>
+            <tr><th>Channel</th><th>VN Act.</th><th>PH Act.</th><th>Total Act.</th><th>Impressions</th><th>Clicks</th><th>Installs</th><th>KYC Att.</th><th>KYC App.</th><th>Funded ($50+)</th><th>Topped Up</th><th>Inst &rarr; Act</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>1. PPV UGC &amp; Micro-KOC Ladder</strong></td><td>3,200</td><td>2,300</td><td><strong>5,500</strong></td><td>1,777,760</td><td>44,444</td><td>20,000</td><td>13,000</td><td>11,180</td><td>6,932</td><td>5,961</td><td>27.5%</td></tr>
+            <tr><td><strong>2. Freelancer, VA &amp; Dev Syndicates</strong></td><td>2,500</td><td>3,500</td><td><strong>6,000</strong></td><td>438,870</td><td>24,138</td><td>14,000</td><td>10,920</td><td>9,828</td><td>7,273</td><td>6,473</td><td>42.9%</td></tr>
+            <tr><td><strong>3. Lean Ambassadors (2&ndash;3) &amp; Perks</strong></td><td>2,300</td><td>1,200</td><td><strong>3,500</strong></td><td>242,417</td><td>14,545</td><td>8,000</td><td>6,080</td><td>5,472</td><td>4,104</td><td>3,694</td><td>43.8%</td></tr>
+            <tr><td><strong>4. Expats Hubs &amp; Inbound Travel QR</strong></td><td>1,700</td><td>800</td><td><strong>2,500</strong></td><td>156,250</td><td>12,500</td><td>6,500</td><td>4,810</td><td>4,281</td><td>3,082</td><td>2,712</td><td>38.5%</td></tr>
+            <tr><td><strong>5. Month-2 Paid (Spark &amp; Search)</strong></td><td>1,800</td><td>700</td><td><strong>2,500</strong></td><td>1,388,889</td><td>25,000</td><td>10,500</td><td>6,510</td><td>5,534</td><td>3,210</td><td>2,728</td><td>23.8%</td></tr>
+            <tr class="bench"><td><strong>60-Day Total / Blended</strong></td><td><strong>11,500</strong></td><td><strong>8,500</strong></td><td><strong>20,000</strong></td><td>4,004,186</td><td>120,627</td><td>59,000</td><td>41,320</td><td>36,295</td><td>24,601</td><td>21,568</td><td><strong>33.9%</strong></td></tr>
+          </tbody>
+        </table>
+        </div>
+
+        <h3 id="bottlenecks"><a class="anchor" href="#bottlenecks">3.3 Potential Bottlenecks</a></h3>
+
+        <div class="table-wrap">
+        <table style="min-width:900px">
+          <thead>
+            <tr><th>Bottleneck</th><th>Why It Breaks the Funnel</th><th>Day-1 Zero-Eng Fix (Solo Owner)</th><th>Product / Eng Upgrade</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Coins.ph Self-Custody Block (PH)</strong></td>
+              <td>Effective Nov 19, 2026, Coins.ph halted self-custody transfers under the BSP Travel Rule, cutting off ~18.6M Filipino accounts and threatening to drop KYC-to-Funded below 40%.</td>
+              <td>Launch a hosted PH Funding Router web guide + CRM/email trigger immediately post-KYC with 1-tap steps for Direct-Client USDC (Base/Polygon), global EVM exchanges, or TransFi.</td>
+              <td>Embed native in-app PH Funding Router modal on the Deposit screen.</td>
+            </tr>
+            <tr>
+              <td><strong>2. TRC-20 Deposit Friction (VN)</strong></td>
+              <td>Vietnamese P2P USDT holders default to TRON (TRC-20), whereas Kite currently supports 6 EVM chains&mdash;causing deposit drop-off.</td>
+              <td>Send automated post-KYC onboarding tip (&ldquo;Switch Withdrawal Network to BEP-20 / Polygon / Base for &lt;$0.01 gas&rdquo;) + 24h/72h CRM rescue nudges.</td>
+              <td>Native 15-second network-switch prompt on Deposit screen; TRC-20/Solana bridge in the future.</td>
+            </tr>
+            <tr>
+              <td><strong>3. Virtual Card Declines on AI/SaaS</strong></td>
+              <td>OpenAI blocks prepaid cards for API credits; Stripe declines virtual cards over VPN/IP mismatches or missing $5 auth-hold buffers.</td>
+              <td>Personally run Day-1 BIN Matrix Tests (Claude, Cursor, Midjourney, Figma, AWS, Hostinger) and publish a 1-page Zero-Decline Checkout Guide.</td>
+              <td>In-app pre-spend tooltip reminding users to disable VPNs and hold a $5 buffer.</td>
+            </tr>
+            <tr>
+              <td><strong>4. Post-KYC Mule Farms &amp; Wash-Cycling</strong></td>
+              <td>APAC accounts for 33% of global fraud networks, and 1 in 3 links emerge post-KYC via rented IDs. Upfront bonuses invite $50 wash-cycling.</td>
+              <td>Eliminate upfront cash CPAs/bonuses; enforce 30&ndash;60d affiliate payout holds and &ge;20%&ndash;35% cohort quality floors.</td>
+              <td>Hard-block quasi-cash MCCs (4829, 6050, 6051, 7801, 7802, 7995); automated Sumsub wallet/device clustering alerts.</td>
+            </tr>
+            <tr>
+              <td><strong>5. Vietnam Decree 284 Compliance Risk</strong></td>
+              <td>Decree 284/2026/ND-CP fines unlicensed crypto marketing up to VND 200M (orgs) / VND 100M (individuals) and bans crypto as a domestic payment method.</td>
+              <td>Enforce strict Creator Copy Redline: frame Kite strictly as an overseas-issued USD Visa Card for AI/SaaS tools and abroad travel; geo-gate VietQR strictly to foreign travelers.</td>
+              <td>Legal copy sign-off + geo-gated in-app QR banners.</td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+
+        <h3 id="tpv-model"><a class="anchor" href="#tpv-model">3.4 Expected Card Spend, Frequency, ATV &amp; Overall TPV</a></h3>
+        <p>While global crypto card transactions averaged ~$86 per purchase in mid-2026, grounding our model conservatively against VN/PH remote salaries ($714&ndash;$5,000/month) and recurring USD software/travel bills yields a <strong>blended monthly card spend of $382.25 per activated user</strong> (8.51 tx/month at $44.93 ATV, split 65.5% USD / 34.5% Non-USD FX).</p>
+
+        <div class="stats">
+          <div class="stat"><div class="k">Monthly Spend / User</div><div class="v">$382.25</div><div class="d">Blended across 4 segments</div></div>
+          <div class="stat"><div class="k">Monthly Tx Frequency</div><div class="v">8.51 tx</div><div class="d">Average settled transactions</div></div>
+          <div class="stat"><div class="k">Avg. Tx Value (ATV)</div><div class="v">$44.93</div><div class="d">vs. ~$86 global crypto card avg.</div></div>
+          <div class="stat"><div class="k">Day-60 Run-Rate TPV</div><div class="v">$7.65M/mo</div><div class="d">$91.7M annualized</div></div>
+        </div>
+
+        <div class="split-bar">
+          <div class="seg vn" style="width:65.5%">USD &middot; 65.5%</div>
+          <div class="seg ph" style="width:34.5%">Non-USD FX &middot; 34.5%</div>
+        </div>
+
+        <div class="table-wrap">
+        <table style="min-width:820px">
+          <thead>
+            <tr><th>Priority Customer Segment</th><th>60-Day Target Users</th><th>Monthly Tx Freq.</th><th>Avg. Tx Value (ATV)</th><th>Monthly Spend / User</th><th>Day-60 Monthly Run-Rate TPV</th><th>60-Day Cum. Card TPV (0.88x Ramp)</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><div class="cell-title" style="display:flex;align-items:center;gap:8px"><svg viewBox="0 0 28 20" style="width:22px;height:16px;border-radius:2px"><rect width="28" height="20" rx="3" fill="#DA251D"/><path fill="#FF0" d="M14 4l1.6 4.4h4.5l-3.6 2.7 1.4 4.4-3.9-2.7-3.9 2.7 1.4-4.4-3.6-2.7h4.5z"/></svg>VN ICP: Remote Tech Builders, AI Pros &amp; Agencies</div></td>
+              <td>7,500 (37.5%)</td><td>9.0</td><td>$50.00</td><td>$450.00</td><td>$3,375,000</td><td>$2,970,000</td>
+            </tr>
+            <tr>
+              <td><div class="cell-title" style="display:flex;align-items:center;gap:8px"><svg viewBox="0 0 28 20" style="width:22px;height:16px;border-radius:2px"><rect width="28" height="20" rx="3" fill="#0038A8"/><path d="M0 10h28v7a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3z" fill="#CE1126"/><path d="M0 0v20L10.5 10z" fill="#fff"/><circle cx="4.2" cy="10" r="1.7" fill="#FCD116"/></svg>PH ICP 1: Direct-Client Freelancers, Senior VAs &amp; Devs</div></td>
+              <td>6,500 (32.5%)</td><td>10.5</td><td>$40.00</td><td>$420.00</td><td>$2,730,000</td><td>$2,402,400</td>
+            </tr>
+            <tr>
+              <td><div class="cell-title" style="display:flex;align-items:center;gap:8px"><svg viewBox="0 0 28 20" style="width:22px;height:16px;border-radius:2px"><rect width="28" height="20" rx="3" fill="#DA251D"/><path fill="#FF0" d="M14 4l1.6 4.4h4.5l-3.6 2.7 1.4 4.4-3.9-2.7-3.9 2.7 1.4-4.4-3.6-2.7h4.5z"/></svg>VN ICP 2: Urban Stablecoin Spenders &amp; Inbound/Outbound Travel</div></td>
+              <td>4,000 (20.0%)</td><td>5.6</td><td>$50.00</td><td>$280.00</td><td>$1,120,000</td><td>$985,600</td>
+            </tr>
+            <tr>
+              <td><div class="cell-title" style="display:flex;align-items:center;gap:8px"><svg viewBox="0 0 28 20" style="width:22px;height:16px;border-radius:2px"><rect width="28" height="20" rx="3" fill="#0038A8"/><path d="M0 10h28v7a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3z" fill="#CE1126"/><path d="M0 0v20L10.5 10z" fill="#fff"/><circle cx="4.2" cy="10" r="1.7" fill="#FCD116"/></svg>PH ICP 2: Crypto-Native Pros &amp; Regional Travel Spenders</div></td>
+              <td>2,000 (10.0%)</td><td>6.0</td><td>$35.00</td><td>$210.00</td><td>$420,000</td><td>$369,600</td>
+            </tr>
+            <tr class="bench">
+              <td><strong>Total / Blended Average</strong></td>
+              <td><strong>20,000</strong> (100%)</td><td><strong>8.51</strong></td><td><strong>$44.93</strong></td><td><strong>$382.25</strong></td><td><strong>$7,645,000</strong></td><td><strong>$6,727,600</strong></td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+
+        <div class="callout">
+          <div class="callout-tag">Issuer Break-Even Cleared in Week 6</div>
+          <p>Self-custodial card programs typically require ~$3M/month in card spend to clear standard $10,000/month issuer minimums; this trajectory clears $3M/month by Week 6 (~12,200 users).</p>
+        </div>
+        <div class="callout">
+          <div class="callout-tag">QR Scan &amp; Pay Upside</div>
+          <p>Acquired users and inbound APAC travelers generate an estimated <strong>$2.41M/month</strong> in VietQR / QR Ph volume ($120.50/user blended)&mdash;monetized specifically via a transparent FX/convenience spread on foreign travelers and expats.</p>
+        </div>
+      </section>
+
+      <!-- ======== 4. DISTRIBUTION & CHANNEL STRATEGY ======== -->
+      <section id="channel-strategy">
+        <div class="kicker">Distribution &amp; Channel Strategy</div>
+        <h2><a class="anchor" href="#channel-strategy">4. Distribution &amp; Channel Strategy</a></h2>
+
+        <h3 id="incentive-arch"><a class="anchor" href="#incentive-arch">Core Customer Incentive &amp; Anti-Abuse Architecture</a></h3>
+        <p>Rather than offering withdrawable $5 top-up bonuses (which attract wash-cycling bots), all channels share <strong>two non-cash, habit-forming customer incentives</strong>:</p>
+
+        <div class="cred-grid">
+          <div class="cred">
+            <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M15 6v12" stroke-dasharray="2.5 2.5"/></svg></div>
+            <div>
+              <h4>$300 Fee-Free FX Pass</h4>
+              <p>Unlocks only after <strong>$50+ settled card spend</strong> across &ge;2 distinct non-quasi-cash merchants (hard-blocking MCCs 4829, 6050, 6051, 7801, 7802, 7995).</p>
+            </div>
+          </div>
+          <div class="cred">
+            <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 5 5 19"/><circle cx="7.5" cy="7.5" r="2"/><circle cx="16.5" cy="16.5" r="2"/></svg></div>
+            <div>
+              <h4>Streak-Gated 5% AI/SaaS Cashback</h4>
+              <p>Capped at <strong>$10/month</strong> and unlocked only in months where the user spends <strong>$150+ across &ge;3 settled transactions</strong>, turning Kite into a recurring monthly work card.</p>
+            </div>
+          </div>
+        </div>
+
+        <h3 id="channel-summary"><a class="anchor" href="#channel-summary">60-Day Channel Summary</a></h3>
+        <div class="table-wrap">
+        <table style="min-width:800px">
+          <thead>
+            <tr><th>Channel</th><th>60-Day Target (VN / PH)</th><th>Direct GTM Spend</th><th>Direct CAC</th><th>All-In CAC (incl. KYC)</th><th>Est. Monthly Spend / User</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>1. PPV UGC &amp; Micro-KOC Ladder</strong></td><td>5,500 (3,200 / 2,300)</td><td>$28,000</td><td>$5.09</td><td>$13.36</td><td>$320&ndash;$380</td></tr>
+            <tr><td><strong>2. Freelancer, VA &amp; Dev Syndicates</strong></td><td>6,000 (2,500 / 3,500)</td><td>$22,000</td><td>$3.67</td><td>$10.04</td><td>$420&ndash;$450</td></tr>
+            <tr><td><strong>3. Lean Ambassadors (2&ndash;3) &amp; Perks Vault</strong></td><td>3,500 (2,300 / 1,200)</td><td>$14,000</td><td>$4.00</td><td>$10.08</td><td>$400+</td></tr>
+            <tr><td><strong>4. Expats Hubs &amp; Inbound Travel QR</strong></td><td>2,500 (1,700 / 800)</td><td>$6,000</td><td>$2.40</td><td>$9.13</td><td>$280&ndash;$450</td></tr>
+            <tr><td><strong>5. Month-2 Paid (Spark Ads &amp; Search)</strong></td><td>2,500 (1,800 / 700)</td><td>$24,000</td><td>$9.60</td><td>$18.71</td><td>$280&ndash;$320</td></tr>
+            <tr><td><strong>Solo Ops, Tracking &amp; Legal Vetting</strong></td><td>&mdash;</td><td>$8,000</td><td>$0.40</td><td>$0.40</td><td>&mdash;</td></tr>
+            <tr class="bench"><td><strong>TOTAL / BLENDED</strong></td><td><strong>20,000</strong> (11,500 / 8,500)</td><td><strong>$102,000</strong></td><td><strong>$5.10</strong></td><td><strong>$12.33</strong></td><td><strong>$382.25</strong></td></tr>
+          </tbody>
+        </table>
+        </div>
+
+        <h3 id="channel-playbooks"><a class="anchor" href="#channel-playbooks">Channel Playbooks</a></h3>
+
+        <div class="ch-card" id="ch-1">
+          <div class="ch-head">
+            <h4>Pay-Per-View (PPV) UGC &amp; Micro-KOC Ladder <span class="seg-count">5,500 act. &middot; 27.5% of total</span></h4>
+          </div>
+          <div class="ch-row"><div class="ch-k">Why it works</div><p>Short-form &ldquo;proof-of-spend&rdquo; clips on TikTok, Reels, and Shorts&mdash;showing real checkouts for Claude, Cursor, or scanning VietQR/QR Ph&mdash;build instant peer trust without paying upfront KOL retainers.</p></div>
+          <div class="ch-row"><div class="ch-k">Expected contribution</div><p>5,500 activated users (3,200 VN / 2,300 PH; 27.5% of total) at a 27.5% Install-to-Activated rate.</p></div>
+          <div class="ch-row"><div class="ch-k">Investment &amp; CAC</div><p><strong>$28,000</strong> Direct Spend ($5.09 Direct CAC / $13.36 All-In CAC). Creators earn <strong>$0.50 per 1,000 verified views</strong> (capped at $150/video and filtered for engagement-to-view ratios to block view farms), plus 20% net revshare once they drive 10+ verified actives, and a 10% Tier-2 sub-affiliate override starting in Week 5. All payouts carry a 30-day hold and a &ge;20% KYC-to-activated cohort floor.</p></div>
+          <div class="ch-row"><div class="ch-k">User quality</div><p>Moderate-to-high ($320&ndash;$380/month). Skewed toward urban tech-savvy spenders and AI tool users; filtered via the &ge;2 non-quasi-cash merchant gate.</p></div>
+          <div class="ch-row"><div class="ch-k">How to scale</div><p>In Week 5, top creators unlock the 10% Tier-2 override to recruit other micro-creators into a self-recruiting organic network, while the top 3&ndash;5 converting clips are whitelisted into Month-2 TikTok Spark Ads.</p></div>
+        </div>
+
+        <div class="ch-card" id="ch-2">
+          <div class="ch-head">
+            <h4>Freelancer, VA &amp; Dev Syndicates <span class="seg-count">6,000 act. &middot; 30.0% of total</span></h4>
+          </div>
+          <div class="ch-row"><div class="ch-k">Why it works</div><p>Solves acute, recurring financial pain&mdash;eliminating Payoneer/PayPal FX leakage for Philippine VAs (and routing around Coins.ph&rsquo;s self-custody halt) and solving monthly USD SaaS/AI billing for Vietnamese dev agencies.</p></div>
+          <div class="ch-row"><div class="ch-k">Expected contribution</div><p>6,000 activated users (2,500 VN / 3,500 PH; 30.0% of total) at a 42.9% Install-to-Activated rate.</p></div>
+          <div class="ch-row"><div class="ch-k">Investment &amp; CAC</div><p><strong>$22,000</strong> Direct Spend ($3.67 Direct CAC / $10.04 All-In CAC). Zero upfront retainers; syndicate leaders, VA academy coaches, and agency heads receive a white-labeled Direct-Client USDC Invoice &amp; Funding Kit and earn milestone commissions tied to Month-3 active retention ($100+ cumulative spend) rather than raw sign-ups.</p></div>
+          <div class="ch-row"><div class="ch-k">User quality</div><p>Highest quality and retention in the mix ($420&ndash;$450/month, 9&ndash;10.5 tx/month) driven by recurring monthly software, team tools, and living expenses.</p></div>
+          <div class="ch-row"><div class="ch-k">How to scale</div><p>Start with 15&ndash;20 founding PH VA coaches and VN tech leads in Weeks 1&ndash;2, expand to 40+ syndicates by Week 3 via live onboarding Q&amp;As, and upgrade the pitch in Month 3 when Kite&rsquo;s Named Global USD/EUR Receiving Accounts launch to displace Payoneer as a primary payroll account.</p></div>
+        </div>
+
+        <div class="ch-card" id="ch-3">
+          <div class="ch-head">
+            <h4>Lean Local Ambassadors (2&ndash;3) &amp; Perks Vault <span class="seg-count">3,500 act. &middot; 17.5% of total</span></h4>
+          </div>
+          <div class="ch-row"><div class="ch-k">Why it works</div><p>Replacing expensive Web3 event sponsorships with 2&ndash;3 hyper-connected local operators keeps fixed overhead near zero while establishing grassroots credibility in coworking hubs, builder circles, and expat groups. Pairing outreach with an instant-utility Perks Vault (Hostinger, Saily, Roamzy eSIM, Surfshark) gives users an immediate reason to fund and spend.</p></div>
+          <div class="ch-row"><div class="ch-k">Expected contribution</div><p>3,500 activated users (2,300 VN / 1,200 PH; 17.5% of total) at a 43.8% Install-to-Activated rate.</p></div>
+          <div class="ch-row"><div class="ch-k">Investment &amp; CAC</div><p><strong>$14,000</strong> Direct Spend ($4.00 Direct CAC / $10.08 All-In CAC). Covers lean monthly stipends for 2&ndash;3 ambassadors plus spend-gated affiliate bonuses and co-marketing vouchers. Reverse-affiliate commissions from SaaS/travel partners generate offsetting non-interchange revenue.</p></div>
+          <div class="ch-row"><div class="ch-k">User quality</div><p>High ($400+/month). Concentrates on founders, remote builders, and frequent regional travelers who immediately bind Kite to recurring hosting, VPN, and travel spend.</p></div>
+          <div class="ch-row"><div class="ch-k">How to scale</div><p>Leverage Month-2 traction (20,000 actives, $7.65M monthly TPV) to unlock higher-margin enterprise Impact/PartnerStack partnerships (Make.com 35%, Framer 50%, ElevenLabs 22%, Klook 8%), and replicate the 2&ndash;3 ambassador model in Thailand and Malaysia on Day 61.</p></div>
+        </div>
+
+        <div class="ch-card" id="ch-4">
+          <div class="ch-head">
+            <h4>Inbound Travel Communities, Expat Hubs &amp; Pre-Trip Touchpoints <span class="seg-count">2,500 act. &middot; 12.5% of total</span></h4>
+          </div>
+          <div class="ch-row"><div class="ch-k">Why it works</div><p>Intercepts high-intent travelers and expats inside forums and communities that already own daily traffic&mdash;bypassing SEO lag. Inbound APAC travelers actively ask how to pay via VietQR/QR Ph and avoid 3&ndash;5% FX fees right before flying.</p></div>
+          <div class="ch-row"><div class="ch-k">Expected contribution</div><p>2,500 activated users (1,700 VN / 800 PH; 12.5% of total target) at a 38.5% Install-to-Activated rate.</p></div>
+          <div class="ch-row"><div class="ch-k">Investment &amp; CAC</div><p><strong>$6,000</strong> Direct Spend ($2.40 Direct CAC / $9.13 All-In CAC). Covers pinned posts in top expat Facebook groups, localized pre-flight QR cheat sheets, and spend-gated affiliate payouts for hostels, coliving hubs, tour/transfer operators, and eSIM resellers (no cold cafe pitching).</p></div>
+          <div class="ch-row"><div class="ch-k">User quality</div><p>High intent ($280&ndash;$450/month). Inbound APAC travelers spend in concentrated bursts (hotels, flights, eSIMs, daily QR meals), quickly clearing the $50 bar while generating higher non-USD FX/QR margin per dollar spent.</p></div>
+          <div class="ch-row"><div class="ch-k">How to scale</div><p>Focus 80% on seeding localized QR/FX guides across high-volume APAC forums (Dcard/PTT, Naver cafes, OzBargain, Reddit, expat Facebook groups) and 20% on hostel, coliving, and eSIM/tour bundles&mdash;replicating the exact playbook for Thailand and Malaysia on Day 61.</p></div>
+        </div>
+
+        <div class="ch-card" id="ch-5">
+          <div class="ch-head">
+            <h4>Month-2 Paid Amplification (TikTok Spark Ads &amp; Apple Search) <span class="seg-count">2,500 act. &middot; 12.5% of total</span></h4>
+          </div>
+          <div class="ch-row"><div class="ch-k">Why it works</div><p>Running cold paid ads in Month 1 burns KYC budget. Waiting until Month 2 allows us to strictly amplify already-proven organic PPV UGC clips via TikTok Spark Ads, capture high-intent App Store searchers via Apple Search Ads ($0.73&ndash;$0.86 CPI), and run CAPI retargeting to rescue Funded_Not_Activated users.</p></div>
+          <div class="ch-row"><div class="ch-k">Expected contribution</div><p>2,500 activated users (1,800 VN / 700 PH; 12.5% of total) at a 23.8% Install-to-Activated rate.</p></div>
+          <div class="ch-row"><div class="ch-k">Investment &amp; CAC</div><p><strong>$24,000</strong> Direct Spend ($9.60 Direct CAC / $18.71 All-In CAC), protected by Lunio IVT bot filtering and automated kill-switches (any ad set exceeding $12.50 media cost per KYC Approved after 500 clicks is paused automatically).</p></div>
+          <div class="ch-row"><div class="ch-k">User quality</div><p>Moderate ($280&ndash;$320/month). Serves as a controlled volume accelerator and funnel-rescue lever in Weeks 5&ndash;8.</p></div>
+          <div class="ch-row"><div class="ch-k">How to scale</div><p>Scale winning ad sets conservatively (&le;20% budget increases every 72 hours) only while blended CAC and Day-30 retention stay above gate thresholds; port winning creative hooks and search keywords into Thailand and Malaysia in Months 3&ndash;4.</p></div>
+        </div>
+      </section>
+
+      <!-- ======== 5. BUDGET & UNIT ECONOMICS ======== -->
+      <section id="budget-economics">
+        <div class="kicker">Budget &amp; Unit Economics</div>
+        <h2><a class="anchor" href="#budget-economics">5. Budget &amp; Unit Economics</a></h2>
+
+        <h3 id="budget-allocation"><a class="anchor" href="#budget-allocation">5.1 Budget Allocation Across Markets &amp; Channels</a></h3>
+
+        <div class="table-wrap">
+        <table style="min-width:860px">
+          <thead>
+            <tr><th>Line Item (Days 1&ndash;60)</th><th>Vietnam (11,500 Act.)</th><th>Philippines (8,500 Act.)</th><th>Total (20,000 Act.)</th><th>Cost / Act. User</th><th>% of All-In</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>CH1:</strong> PPV UGC &amp; Micro-KOC Ladder <div class="cell-sub">View pool, seeding, FX vouchers</div></td><td>$16,291</td><td>$11,709</td><td>$28,000</td><td>$5.09 (ch.)</td><td>11.4%</td></tr>
+            <tr><td><strong>CH2:</strong> Freelancer, VA &amp; Dev Syndicates <div class="cell-sub">M3 retention milestones, kits, FX</div></td><td>$9,167</td><td>$12,833</td><td>$22,000</td><td>$3.67 (ch.)</td><td>8.9%</td></tr>
+            <tr><td><strong>CH3:</strong> Lean Ambassadors (2&ndash;3) &amp; Perks Vault <div class="cell-sub">Stipends, co-mkt, FX</div></td><td>$9,200</td><td>$4,800</td><td>$14,000</td><td>$4.00 (ch.)</td><td>5.7%</td></tr>
+            <tr><td><strong>CH4:</strong> Expats Hubs &amp; Inbound Travel QR <div class="cell-sub">Expat posts, QR guides, hostel &amp; eSIM payouts, FX</div></td><td>$4,080</td><td>$1,920</td><td>$6,000</td><td>$2.40 (ch.)</td><td>2.4%</td></tr>
+            <tr><td><strong>CH5:</strong> Month-2 Paid Amplification <div class="cell-sub">Spark Ads, Apple Search, IVT, CAPI</div></td><td>$17,280</td><td>$6,720</td><td>$24,000</td><td>$9.60 (ch.)</td><td>9.7%</td></tr>
+            <tr><td><strong>Fixed Solo Ops</strong> <div class="cell-sub">Clay/n8n, MMP, VN Decree 284 legal vetting</div></td><td>$4,600</td><td>$3,400</td><td>$8,000</td><td>$0.40 (bl.)</td><td>3.2%</td></tr>
+            <tr class="bench"><td><strong>Subtotal: Direct GTM Budget</strong></td><td>$60,618</td><td>$41,382</td><td><strong>$102,000</strong></td><td><strong>$5.10</strong></td><td><strong>41.4%</strong></td></tr>
+            <tr><td><strong>Sumsub KYC COGS</strong> <div class="cell-sub">41,320 attempts &times; $3.50/attempt</div></td><td>$83,157</td><td>$61,463</td><td>$144,620</td><td>$7.23</td><td>58.6%</td></tr>
+            <tr class="bench"><td><strong>TOTAL ALL-IN 60-DAY BUDGET</strong></td><td><strong>$143,775</strong> (58.3%)</td><td><strong>$102,845</strong> (41.7%)</td><td><strong>$246,620</strong></td><td><strong>$12.33</strong></td><td><strong>100.0%</strong></td></tr>
+          </tbody>
+        </table>
+        </div>
+
+        <h3 id="unit-economics"><a class="anchor" href="#unit-economics">5.2 Expected Card TPV &amp; Unit Economics Against Budget</a></h3>
+        <ul>
+          <li><strong>60-Day Cumulative Card TPV: $6.73 million</strong> &mdash; a 66.0&times; return on Direct GTM Spend ($102K) and 27.3&times; return on All-In Cash ($246.6K).</li>
+          <li><strong>Day-60 Monthly Run-Rate TPV: $7.65 million/month</strong> ($91.7M annualized), clearing the ~$3M/month issuer-minimum break-even in Week 6.</li>
+        </ul>
+
+        <div class="table-wrap">
+        <table style="min-width:760px">
+          <thead>
+            <tr><th>Operating Regime ($12.33 Blended All-In CAC)</th><th>Net Contrib. / User / Mo</th><th>CAC Payback</th><th>12-Month LTV (8.2 Active Mos.)</th><th>12m LTV / CAC</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Early</strong> <div class="cell-sub">Days 1&ndash;60: 0.10% IC, 0.45% FX, $1.31 Perks, 0% Yield</div></td><td>$1.90</td><td>6.5 mo</td><td>$15.58</td><td>1.26&times;</td></tr>
+            <tr><td><strong>Month 3</strong> <div class="cell-sub">+ Strategies Yield on $393.75 avg. float</div></td><td>$2.31</td><td>5.3 mo</td><td>$18.95</td><td>1.54&times;</td></tr>
+            <tr class="bench"><td><strong>Scaled</strong> <div class="cell-sub">Months 4&ndash;12: 0.45% scaled IC + Yield + Perks</div></td><td><strong>$3.43</strong></td><td><strong>3.6 mo</strong></td><td><strong>$28.11</strong></td><td><strong>2.28&times;</strong></td></tr>
+          </tbody>
+        </table>
+        </div>
+
+        <h3 id="channel-gates"><a class="anchor" href="#channel-gates">5.3 Validating Channel Performance Before Committing Capital</a></h3>
+        <p>No channel receives its full 60-day allocation upfront. Capital unlocks in <strong>gated tranches</strong>:</p>
+
+        <div class="phase">
+          <div class="days">Week 1&ndash;2</div>
+          <h4>Validation Tranche (~$18K Direct GTM)</h4>
+          <p>Seed 25 micro-creators ($0.50/1k views), onboard the first 15&ndash;20 PH VA coaches/VN dev leads, and launch the 3 vibe-coded calculators. <strong>Zero cold paid media in Month 1.</strong></p>
+        </div>
+        <div class="phase">
+          <div class="days">Day-21 Gate</div>
+          <h4>Unlocking Month-2 Scale</h4>
+          <p>Every channel must clear two hard thresholds before Month-2 budgets release: <strong>KYC-to-Funded ($50+) &ge; 60%</strong> and <strong>Install-to-Activated &ge; 25%</strong> (&ge;35% for syndicates).</p>
+        </div>
+        <div class="phase">
+          <div class="days">Month 2</div>
+          <h4>Paid Kill-Switch</h4>
+          <p>TikTok Ads only whitelist organic Month-1 winners. Any ad set exceeding <strong>$12.50 media cost per KYC Approved</strong> after 500 clicks pauses automatically; winning sets scale by &le;20% every 72 hours.</p>
+        </div>
+
+        <h3 id="cac-optimization"><a class="anchor" href="#cac-optimization">5.4 How Acquisition Costs Optimize as We Scale</a></h3>
+        <p>All-in CAC drops by <strong>~21%</strong> (from $12.33 to ~$9.68) between Month 2 and Month 4 via four levers:</p>
+
+        <div class="funnel" style="padding:14px 18px">
+          <div class="frow">
+            <div class="f-label"><b>Month 2</b>Blended all-in CAC</div>
+            <div class="f-track"><div class="f-fill" style="width:100%;background:hsl(152 60% 60%)">$12.33</div></div>
+            <div class="f-conv"></div>
+          </div>
+          <div class="frow">
+            <div class="f-label"><b>Month 4</b>Optimized CAC</div>
+            <div class="f-track"><div class="f-fill" style="width:78.5%;background:hsl(152 89% 39%)">$9.68</div></div>
+            <div class="f-conv">&minus;21%</div>
+          </div>
+        </div>
+
+        <ul>
+          <li><strong>Sumsub Volume Tiering &amp; Pre-Qualification:</strong> Crossing 40,000+ checks unlocks volume pricing ($3.50 &rarr; ~$2.80/attempt), while tighter upstream pre-qualification cuts KYC attempts per activated user from 2.07 to ~1.69.</li>
+          <li><strong>Tier-2 Sub-Affiliate Flywheel:</strong> In Week 5, top PPV creators (10+ actives) unlock a 10% Tier-2 override to recruit other creators, shifting acquisition from paid views to self-recruiting organic networks.</li>
+          <li><strong>Compounding Reverse-Affiliate Perks:</strong> Scaling volume unlocks higher-margin SaaS/travel deals (Make.com 35%, Framer 50%, ElevenLabs 22%, Klook 8%), offsetting CAC with non-interchange revenue.</li>
+          <li><strong>Owned Distribution Assets:</strong> Once deployed in Week 1, the 3 vibe-coded calculators and SEO/forum guides acquire high-intent users at near-zero marginal cost.</li>
+        </ul>
+
+        <h3 id="fraud-prevention"><a class="anchor" href="#fraud-prevention">5.5 Ensuring Genuine Users &amp; Preventing Incentive Abuse</a></h3>
+        <p>Because APAC accounts for <strong>33% of global identity fraud networks</strong>&mdash;and 1 in 3 fraud-network links emerge post-KYC via rented IDs&mdash;Kite relies on structural defenses:</p>
+        <ul>
+          <li><strong>Zero Upfront Cash CPAs or Top-Up Bonuses:</strong> Eliminating $5 top-up bonuses removes the primary magnet for wash-cycling bots.</li>
+          <li><strong>Multi-Merchant Non-Quasi-Cash Gate:</strong> Perks ($300 FX Pass) and affiliate credits unlock only after $50+ settled spend across &ge;2 distinct merchants, hard-blocking quasi-cash MCCs (4829, 6050, 6051, 7801, 7802, 7995).</li>
+          <li><strong>30-to-60-Day Settlement Holds &amp; Cohort Floors:</strong> Creator/partner payouts sit in a 30-day pending hold (60-day chargeback clawback). Partners must maintain a &ge;20%&ndash;35% KYC-to-activated ratio across their referred cohort to stay eligible.</li>
+          <li><strong>Automated Post-KYC Wallet &amp; Device Clustering:</strong> Configure Sumsub automated rules to auto-hold any affiliate cohort where &gt;15% of funded wallets share a source address or device fingerprint, preventing mule rings from clearing payouts without creating a manual solo bottleneck.</li>
+        </ul>
+
+        <h3 id="incremental-budget"><a class="anchor" href="#incremental-budget">5.6 Incremental Budget to Scale from 20,000 to 100,000 Users (Months 3&ndash;4)</a></h3>
+        <p>Adding <strong>+80,000 incremental activated users</strong> in Months 3&ndash;4 (deepening Vietnam +32K and Philippines +24K, while replicating into Thailand +14K and Malaysia +10K) requires:</p>
+
+        <div class="split-bar">
+          <div class="seg" style="width:40%;background:hsl(152 89% 39%)">VN +32K</div>
+          <div class="seg" style="width:30%;background:hsl(152 60% 58%)">PH +24K</div>
+          <div class="seg" style="width:17.5%;background:hsl(190 55% 42%)">TH +14K</div>
+          <div class="seg" style="width:12.5%;background:hsl(45 85% 50%)">MY +10K</div>
+        </div>
+
+        <div class="table-wrap">
+        <table style="min-width:680px">
+          <thead>
+            <tr><th>Phase 2 Incremental Line Item (+80,000 Users, Months 3&ndash;4)</th><th>Incremental Spend</th><th>Cost / Inc. User</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Direct Marketing &amp; Incentives</strong> <div class="cell-sub">Tier-2 KOC flywheel, 4-country syndicates, Perks, calculators, scaled Spark/Search</div></td><td>$360,000</td><td>$4.50</td></tr>
+            <tr><td><strong>Phase 2 Fixed Ops</strong> <div class="cell-sub">2 Regional Growth Fellows for TH/MY, video editors, localized legal</div></td><td>$36,000</td><td>$0.45</td></tr>
+            <tr><td><strong>Sumsub KYC COGS</strong> <div class="cell-sub">135,100 attempts &times; $2.80 negotiated volume rate</div></td><td>$378,280</td><td>$4.73</td></tr>
+            <tr class="bench"><td><strong>TOTAL INCREMENTAL GROSS BUDGET (20k &rarr; 100k)</strong></td><td><strong>$774,280</strong></td><td><strong>$9.68</strong></td></tr>
+            <tr><td><strong>Less:</strong> Self-Funded Month 3&ndash;4 Contribution Margin <div class="cell-sub">~45k avg. active users &times; 2 mos. &times; $2.31/mo with Yield live</div></td><td>&minus;$208,000</td><td>&minus;$2.60</td></tr>
+            <tr class="bench"><td><strong>NET PEAK WORKING CAPITAL REQUIRED (Months 3&ndash;4)</strong></td><td><strong>$566,280</strong></td><td><strong>$7.08</strong></td></tr>
+          </tbody>
+        </table>
+        </div>
+      </section>
+
+      <!-- ======== 6. EXECUTION & SCALE-UP PLAN ======== -->
+      <section id="execution-plan">
+        <div class="kicker">Execution &amp; Scale-Up Plan</div>
+        <h2><a class="anchor" href="#execution-plan">6. Execution &amp; Scale-Up Plan</a></h2>
+
+        <h3 id="execution-split"><a class="anchor" href="#execution-split">6.1 Personal Execution vs. Automation &amp; Shared Support</a></h3>
+
+        <div class="cred" style="margin-bottom:14px">
+          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2"/><path d="M14 5c-4 1-7 4-8 8l6 6c4-1 7-4 8-8 0-4-2-6-6-6z"/><circle cx="14.5" cy="9.5" r="1.8"/></svg></div>
+          <div>
+            <h4>What I Will Personally Execute</h4>
+            <dl class="dl">
+              <dt>Build &amp; Ship Micro-Tools</dt><dd>Vibe-code and deploy the 3 localized web calculators (PH Fee-Leakage, VN/PH AI FX Tax, Inbound Travel QR vs. ATM) and hosted PH Funding Router in Week 1 using Cursor/Claude&mdash;zero engineering bottleneck.</dd>
+              <dt>Live Merchant QA</dt><dd>Personally run Day-1 BIN acceptance tests across Claude, Cursor, Midjourney, Figma, AWS, and Hostinger to write the 1-page Zero-Decline Checkout Guide.</dd>
+              <dt>Founding Partner Closing</dt><dd>Personally outreach, pitch, and onboard the first 20 PH VA academy coaches, VN tech/agency leads, and 2&ndash;3 local ambassadors, plus co-host the first live onboarding Q&amp;As.</dd>
+              <dt>Weekly Creative, Fraud &amp; Paid Oversight</dt><dd>Review weekly PPV UGC batches (~3 hrs/week), review automated Sumsub fraud-exception flags, and manage Month-2 Spark Ad / Apple Search kill-switches.</dd>
+            </dl>
+          </div>
+        </div>
+
+        <div class="cred-grid">
+          <div class="cred">
+            <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg></div>
+            <div>
+              <h4>What I Will Automate</h4>
+              <p>Outbound lead enrichment and follow-ups (Clay + n8n), creator view/quality tracking, attribution (AppsFlyer/Adjust), automated CRM rescue flows (<code>KYC_Approved_Not_Funded</code> and <code>Funded_Not_Activated</code>), and Sumsub cohort-hold fraud triggers.</p>
+            </div>
+          </div>
+          <div class="cred">
+            <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5"/><path d="M16.8 5.2a3.5 3.5 0 0 1 0 5.6M18.5 14c1.8 1 3 2.9 3 6"/></svg></div>
+            <div>
+              <h4>What Requires Shared Internal Support</h4>
+              <p><strong>Product/Engineering:</strong> Dec 1 incentive/MCC rules, native PH/VN deposit modals, Month 3 roadmap catalysts.<br><strong>Legal/Compliance:</strong> VN Decree 284 copy sign-off and Sumsub clustering rules.</p>
+            </div>
+          </div>
+        </div>
+
+        <h3 id="phase-1"><a class="anchor" href="#phase-1">6.2 Phase 1: First 60 Days</a></h3>
+
+        <div class="chart-card">
+          <div class="chart-title">Cumulative activated users by week</div>
+          <div class="wk-chart">
+            <div class="wk"><div class="wk-v">400</div><div class="wk-b" style="height:2%"></div><div class="wk-l">W1</div></div>
+            <div class="wk"><div class="wk-v">1,500</div><div class="wk-b" style="height:7.5%"></div><div class="wk-l">W2</div></div>
+            <div class="wk"><div class="wk-v">3,300</div><div class="wk-b" style="height:16.5%"></div><div class="wk-l">W3</div></div>
+            <div class="wk"><div class="wk-v">5,500</div><div class="wk-b" style="height:27.5%"></div><div class="wk-l">W4</div></div>
+            <div class="wk"><div class="wk-v">8,600</div><div class="wk-b" style="height:43%"></div><div class="wk-l">W5</div></div>
+            <div class="wk"><div class="wk-v">12,200</div><div class="wk-b" style="height:61%"></div><div class="wk-l">W6</div></div>
+            <div class="wk"><div class="wk-v">16,100</div><div class="wk-b" style="height:80.5%"></div><div class="wk-l">W7</div></div>
+            <div class="wk"><div class="wk-v">20,000</div><div class="wk-b" style="height:100%"></div><div class="wk-l">W8</div></div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+        <table style="min-width:920px">
+          <thead>
+            <tr><th>Sprint Window</th><th>Weekly Act. (VN / PH)</th><th>Cum. Act.</th><th>Key Milestones, Personal Deliverables &amp; Gates</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>W1</strong> <div class="cell-sub">Days 1&ndash;7: Pre-Flight &amp; Tools</div></td><td>+400 (250 / 150)</td><td>400</td>
+              <td>Sunset flat 5% promos &amp; $5 top-up referral; activate $300 FX Pass + MCC exclusions. Personally run BIN tests, ship 3 vibe-coded calculators + hosted Zero-Eng PH Funding Router, clear VN copy with Legal, and DM first 20 PH VA coaches / VN dev leads.</td>
+            </tr>
+            <tr>
+              <td><strong>W2</strong> <div class="cell-sub">Days 8&ndash;14: Zero-Cash Ignition</div></td><td>+1,100 (650 / 450)</td><td>1,500</td>
+              <td>Launch the PPV UGC portal ($0.50/1k views, $150/video cap) with 25 seeded micro-creators. Personally sign 2&ndash;3 local ambassadors and plug instant-approval Perks (Hostinger, Roamzy eSIM, Saily, Surfshark) into Benefits Screen.</td>
+            </tr>
+            <tr>
+              <td><strong>W3</strong> <div class="cell-sub">Days 15&ndash;21: Syndicate Blitz &amp; Gate 1</div></td><td>+1,800 (1,050 / 750)</td><td>3,300</td>
+              <td>Roll out Direct-Client USDC Invoice &amp; Coins.ph Workaround Kit across 40+ PH VA guilds and VN tech groups; co-host 4 live onboarding Q&amp;As. <strong>Day-21 Gate:</strong> Confirm KYC-to-Funded &ge;60% and Syndicate Install-to-Active &ge;35% before unlocking Month-2 scale.</td>
+            </tr>
+            <tr>
+              <td><strong>W4</strong> <div class="cell-sub">Days 22&ndash;28: Funnel Tightening</div></td><td>+2,200 (1,250 / 950)</td><td>5,500</td>
+              <td>Launch automated 24h/72h rescue flows for <code>KYC_Approved_Not_Funded</code>; deploy 15-second Switch to BEP-20/Polygon/Base deposit prompt for VN P2P users; seed pre-flight travel guides on Dcard/PTT (TW), OzBargain (AU), and Naver cafes (KR).</td>
+            </tr>
+            <tr>
+              <td><strong>W5</strong> <div class="cell-sub">Days 29&ndash;35: Tier-2 KOC Flywheel</div></td><td>+3,100 (1,800 / 1,300)</td><td>8,600</td>
+              <td>First 40+ PPV creators cross 10 actives, unlocking 20% net revshare + 10% Tier-2 sub-affiliate override. Launch Month-2 TikTok Spark Ads (whitelisting top 3&ndash;5 organic clips) + Apple Search Ads ($0.73&ndash;$0.86 CPI).</td>
+            </tr>
+            <tr>
+              <td><strong>W6</strong> <div class="cell-sub">Days 36&ndash;42: Break-Even &amp; Fraud Review</div></td><td>+3,600 (2,050 / 1,550)</td><td>12,200</td>
+              <td>Clear ~$3M/mo issuer-minimum card TPV break-even. Review Day-30 repeat spend and automated Sumsub fraud-exception holds before 30-day payouts clear. Initiate Sumsub volume-discount negotiation ($3.50 &rarr; $2.80).</td>
+            </tr>
+            <tr>
+              <td><strong>W7</strong> <div class="cell-sub">Days 43&ndash;51: Scale Winners &amp; Hiring</div></td><td>+3,900 (2,200 / 1,700)</td><td>16,100</td>
+              <td>Cut bottom-performing ad sets (kill-switch: &gt;$12.50/KYC Approved); double down on top 20% syndicates and calculators. Personally recruit and onboard 2 Regional Growth Fellows (1 VN/TH, 1 PH/MY) to shadow playbooks ahead of Day 61.</td>
+            </tr>
+            <tr class="bench">
+              <td><strong>W8</strong> <div class="cell-sub">Days 52&ndash;60: Activation Sweep &amp; Prep</div></td><td>+3,900 (2,200 / 1,700)</td><td><strong>20,000</strong></td>
+              <td>Shift 25% of paid spend to CAPI retargeting for <code>Funded_Not_Activated</code> via Streak-Gated 5% AI Cashback reminders. Close 20,000 activated users (~$7.65M monthly run-rate TPV) and finalize localized calculators/briefs for Thailand &amp; Malaysia.</td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+
+        <h3 id="phase-2"><a class="anchor" href="#phase-2">6.3 Phase 2: Months 3&ndash;4 Scale-Up (20,000 &rarr; 100,000 Cumulative Users)</a></h3>
+
+        <div class="phase">
+          <div class="days">Month 3</div>
+          <h4>Synchronize with Product Catalysts</h4>
+          <ul>
+            <li><strong>Named Global USD/EUR Receiving Accounts:</strong> Upgrade the PH/VN Freelancer Syndicate Kit to displace Payoneer/PayPal directly&mdash;turning Kite from a spending card into a primary payroll account.</li>
+            <li><strong>Strategies Yield:</strong> Launch balance-retention campaigns to monetize Kite&rsquo;s ~$7.88M+ idle stablecoin float and offset Phase 2 working capital (~$208K self-funded contribution margin).</li>
+            <li><strong>TRC-20 / Solana Deposit Bridging &amp; Apple Pay:</strong> Remove remaining deposit friction for VN/TH P2P USDT holders and unlock iOS tap-to-pay.</li>
+          </ul>
+        </div>
+
+        <div class="phase">
+          <div class="days">Day 61</div>
+          <h4>Geographic Replication</h4>
+          <ul>
+            <li><strong>Deepen Vietnam (+32,000) and the Philippines (+24,000)</strong> via the Tier-2 KOC sub-affiliate flywheel and scaled Spark Ads.</li>
+            <li><strong>Clone the Phase 1 playbook into Thailand (+14,000) and Malaysia (+10,000)</strong>&mdash;both already live on Kite Card. Each launches Day 61 with localized calculators, 15 seeded PPV creators, 2&ndash;3 local ambassadors, and 20 freelance/travel syndicates run by the two newly onboarded Regional Growth Fellows.</li>
+          </ul>
+          <div class="chips">
+            <span class="chip"><b>+32K</b> Vietnam</span>
+            <span class="chip"><b>+24K</b> Philippines</span>
+            <span class="chip"><b>+14K</b> Thailand</span>
+            <span class="chip"><b>+10K</b> Malaysia</span>
+          </div>
+        </div>
+
+        <div class="phase">
+          <div class="days">Months 3&ndash;4</div>
+          <h4>Unlock Institutional Leverage</h4>
+          <ul>
+            <li>Use hard Month-2 traction (20k actives, $7.65M monthly TPV) to close <strong>Sumsub volume tiering ($2.80/attempt)</strong>, unlock enterprise Impact/PartnerStack SaaS perks (Make.com, Framer, ElevenLabs, Klook), and apply for Base/Arbitrum/Polygon co-marketing grants to subsidize Month 4 growth.</li>
+          </ul>
+        </div>
+
+        <div class="phase">
+          <div class="days">Day-75 Gates</div>
+          <h4>Before Month-4 Full Acceleration</h4>
+          <p>Unlocking the final Month-4 push (+50,000 users) requires clearing three hard gates:</p>
+          <div class="chips">
+            <span class="chip">Cohort spend retention <b>&ge;62%</b></span>
+            <span class="chip">Fraud/chargeback loss <b>&lt;0.35%</b> of TPV</span>
+            <span class="chip">Blended incremental CAC <b>&le;$11.00</b></span>
+          </div>
+        </div>
+
+        <h3 id="dependencies"><a class="anchor" href="#dependencies">6.4 Dependencies &amp; Resources Summary</a></h3>
+
+        <div class="table-wrap">
+        <table style="min-width:760px">
+          <thead>
+            <tr><th>Resource / Dependency</th><th>Phase 1 (Days 1&ndash;60)</th><th>Phase 2 (Months 3&ndash;4)</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Growth Team</strong></td>
+              <td>1 Solo Acquisition Owner (hands-on operator) + 2&ndash;3 local ambassadors (VN/PH).</td>
+              <td>Head of Growth (transitioned from solo owner) + 2 Regional Growth Fellows (VN/TH, PH/MY) + freelance video editors.</td>
+            </tr>
+            <tr>
+              <td><strong>Product &amp; Engineering</strong></td>
+              <td>Dec 1 FX Pass &amp; MCC exclusions; native PH/VN deposit prompts (backed by Day-1 Zero-Eng web guides); Benefits Screen deep links.</td>
+              <td>Named Global USD/EUR accounts; Strategies Yield; TRC-20/Solana deposit bridge; Apple Pay.</td>
+            </tr>
+            <tr>
+              <td><strong>Compliance &amp; Ops</strong></td>
+              <td>VN Decree 284 copy vetting; automated Sumsub wallet/device clustering rules; 30&ndash;60d affiliate payout holds.</td>
+              <td>Sumsub enterprise rate renegotiation ($2.80/attempt); TH/MY localized legal copy review.</td>
+            </tr>
+            <tr>
+              <td><strong>Tech Stack &amp; Budget</strong></td>
+              <td>Clay/n8n, MMP, Lunio IVT filter ($8K ops) + $102K Direct GTM (+ $144.6K KYC COGS).</td>
+              <td>Expanded tooling &amp; fellows ($36K ops) + $360K Direct GTM (+ $378.3K KYC COGS, offset by ~$208K M3&ndash;4 margin).</td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+      </section>
+
+      <!-- ======== 7. ASSUMPTIONS & RISK REGISTER ======== -->
+      <section id="assumptions-risks">
+        <div class="kicker">Key Assumptions, Substantiation &amp; Risk Register</div>
+        <h2><a class="anchor" href="#assumptions-risks">7. Key Assumptions, Substantiation &amp; Risk Register</a></h2>
+
+        <h3 id="assumptions"><a class="anchor" href="#assumptions">7.1 Key Assumptions &amp; Substantiation</a></h3>
+
+        <div class="table-wrap">
+        <table style="min-width:760px">
+          <thead>
+            <tr><th>Assumption</th><th>Value Used</th><th>Substantiation / Benchmark</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Blended Install-to-Activated</strong></td>
+              <td><strong>33.9%</strong></td>
+              <td>SEA cold-paid fintech averages 15%&ndash;22%; lifted by 87.5% warm/intent-qualified channels, $0 virtual card (vs. RedotPay&rsquo;s $10 paywall), and Day-1 localized funding routers.</td>
+            </tr>
+            <tr>
+              <td><strong>Sumsub KYC COGS</strong></td>
+              <td><strong>$3.50/attempt</strong> (P1) &rarr; <strong>$2.80</strong> (P2)</td>
+              <td>Conservative fully-loaded baseline (IDV + AML + PoA + fraud add-ons); renegotiated at 40K+ volume in Week 6.</td>
+            </tr>
+            <tr>
+              <td><strong>Blended Monthly Card Spend</strong></td>
+              <td><strong>$382.25/user</strong> <div class="cell-sub">$44.93 ATV, 8.51 tx/mo</div></td>
+              <td>Grounded conservatively against VN/PH remote salaries ($714&ndash;$5,000/mo) and recurring USD SaaS/travel bills (well below ~$86 mid-2026 global crypto card ATV).</td>
+            </tr>
+            <tr>
+              <td><strong>60-Day Ramp Factor</strong></td>
+              <td><strong>0.88</strong> active months/user</td>
+              <td>Accounts for staggered W1&ndash;W8 onboarding (~5,500 in M1, ~14,500 in M2) inside the 60-day sprint window.</td>
+            </tr>
+            <tr>
+              <td><strong>M2 Retention &amp; LTV Horizon</strong></td>
+              <td><strong>~68% M2 Ret.</strong> / 8.2 active mos. over 12m</td>
+              <td>Driven by recurring monthly AI/SaaS work bills (Streak-Gated 5% cashback at $150+/mo) and VA payroll displacement.</td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+
+        <h3 id="risk-register"><a class="anchor" href="#risk-register">7.2 Consolidated Risk Register &amp; Mitigations</a></h3>
+
+        <div class="table-wrap">
+        <table style="min-width:820px">
+          <thead>
+            <tr><th>Risk Category</th><th>Specific Risk</th><th>Concrete Mitigation</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Regulatory (VN)</strong></td>
+              <td>Vietnam Decree 284/2026/ND-CP fines for unlicensed crypto marketing or domestic payment promotion.</td>
+              <td>Mandatory W1 Legal copy sign-off; Creator Copy Redline framing Kite strictly as an overseas-issued USD Visa Card for AI/SaaS tools and abroad travel; geo-gate VietQR strictly to inbound foreign travelers.</td>
+            </tr>
+            <tr>
+              <td><strong>On-Ramp Friction (PH/VN)</strong></td>
+              <td>Coins.ph Nov 19 self-custody halt (PH) &amp; TRC-20 habit (VN) dropping KYC-to-Funded below 40%.</td>
+              <td>Launch Day-1 Zero-Eng hosted PH Funding Router (Direct-Client USDC, EVM exchanges, TransFi) + 15-sec VN BEP-20/Polygon/Base prompt + automated 24h/72h CRM rescue flows.</td>
+            </tr>
+            <tr>
+              <td><strong>Fraud &amp; Incentive Abuse</strong></td>
+              <td>Post-KYC mule rings, view-farming on the PPV portal, and $50 wash-cycling draining CAC and triggering chargebacks.</td>
+              <td>Zero upfront cash bonuses; $150/video view cap + engagement-ratio filters; &ge;2 non-quasi-cash merchant gate + MCC blocks; 30&ndash;60d payout holds; automated Sumsub &gt;15% shared-wallet/device cohort holds.</td>
+            </tr>
+            <tr>
+              <td><strong>Conversion Underperformance</strong></td>
+              <td>Blended Install-to-Activated falls toward ~20% instead of 33.9%, inflating KYC burn per user.</td>
+              <td>Day-21 capital gate pauses underperforming channels (starting with PPV UGC), shifts budget to highest-converting VA/Dev Syndicates (35%+), and adds an upstream funding-method check before triggering Sumsub KYC.</td>
+            </tr>
+            <tr>
+              <td><strong>Product / Yield Delay</strong></td>
+              <td>Week 1 Eng bottlenecks or Month 3 Strategies Yield / Named Account delays.</td>
+              <td>Deploy Zero-Eng Day-1 workarounds (web guides, CRM triggers) so W1 launch never slips; if M3 Yield is delayed, pace Month-4 paid amplification to absorb the ~$208K working capital delta.</td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+      </section>
+
+      <!-- Add your content sections here -->
+
+    </div>
+  </main>
+
+</div>
+
+<script>
+// Mobile sidebar toggle
+const sidebar = document.getElementById('sidebar');
+document.getElementById('menuBtn').addEventListener('click', () => sidebar.classList.toggle('open'));
+sidebar.addEventListener('click', e => { if (e.target.tagName === 'A') sidebar.classList.remove('open'); });
+
+// Scrollspy for sidebar
+const links = document.querySelectorAll('.sidebar a[href^="#"]');
+const sections = [...document.querySelectorAll('section[id], h3[id], h4[id], div.ch-card[id]')];
+const spy = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (en.isIntersecting) {
+      links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + en.target.id));
+    }
+  });
+}, { rootMargin: '-10% 0px -75% 0px' });
+sections.forEach(s => spy.observe(s));
+
+// ---- TPV run-rate chart (inline SVG, no dependencies) ----
+(function () {
+  const svg = document.getElementById('tpvChart');
+  if (!svg) return;
+  const W = 720, H = 300, P = { l: 56, r: 24, t: 20, b: 36 };
+  const xMax = 60, yMax = 8; // days / $M per month
+  const X = d => P.l + (d / xMax) * (W - P.l - P.r);
+  const Y = v => H - P.b - (v / yMax) * (H - P.t - P.b);
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (n, a, txt) => {
+    const e = document.createElementNS(NS, n);
+    for (const k in a) e.setAttribute(k, a[k]);
+    if (txt) e.textContent = txt;
+    svg.appendChild(e); return e;
+  };
+  const mono = 'ui-monospace, "SF Mono", Menlo, Consolas, monospace';
+
+  // Gridlines + y-axis labels ($M)
+  for (let v = 0; v <= yMax; v += 2) {
+    el('line', { x1: P.l, x2: W - P.r, y1: Y(v), y2: Y(v), stroke: '#e8f0ea', 'stroke-width': 1 });
+    el('text', { x: P.l - 8, y: Y(v) + 4, 'text-anchor': 'end', 'font-size': 11, fill: '#7a8a80', 'font-family': mono }, v ? '$' + v + 'M' : '$0');
+  }
+  // X-axis labels
+  for (let d = 0; d <= xMax; d += 10) {
+    el('text', { x: X(d), y: H - 12, 'text-anchor': 'middle', 'font-size': 11, fill: '#7a8a80', 'font-family': mono }, 'Day ' + d);
+  }
+
+  // Gradient fill
+  const defs = el('defs', {});
+  const grad = document.createElementNS(NS, 'linearGradient');
+  grad.setAttribute('id', 'tpvGrad'); grad.setAttribute('x1', '0'); grad.setAttribute('y1', '0');
+  grad.setAttribute('x2', '0'); grad.setAttribute('y2', '1');
+  [['0%', '.28'], ['100%', '0']].forEach(([o, op]) => {
+    const s = document.createElementNS(NS, 'stop');
+    s.setAttribute('offset', o); s.setAttribute('stop-color', '#12b76a'); s.setAttribute('stop-opacity', op);
+    grad.appendChild(s);
+  });
+  defs.appendChild(grad);
+
+  // Curve data: day -> $M monthly run rate
+  const pts = [[0, 0], [7, .15], [14, .5], [21, 1.1], [28, 1.9], [35, 2.6], [42, 3.4], [49, 4.8], [56, 6.3], [60, 7.65]]
+    .map(([d, v]) => [X(d), Y(v)]);
+  let dPath = `M${pts[0][0]},${pts[0][1]}`;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+    dPath += `C${p1[0] + (p2[0] - p0[0]) / 6},${p1[1] + (p2[1] - p0[1]) / 6} ${p2[0] - (p3[0] - p1[0]) / 6},${p2[1] - (p3[1] - p1[1]) / 6} ${p2[0]},${p2[1]}`;
+  }
+  el('path', { d: dPath + `L${X(60)},${Y(0)}L${X(0)},${Y(0)}Z`, fill: 'url(#tpvGrad)' });
+  el('path', { d: dPath, fill: 'none', stroke: '#12b76a', 'stroke-width': 2.5, 'stroke-linecap': 'round' });
+
+  // Break-even line at $3M/mo
+  el('line', { x1: P.l, x2: W - P.r, y1: Y(3), y2: Y(3), stroke: '#93a399', 'stroke-width': 1.5, 'stroke-dasharray': '6 5' });
+  el('text', { x: P.l + 4, y: Y(3) - 7, 'font-size': 11, fill: '#7a8a80' }, 'Issuer-minimum break-even ~$3M/mo');
+
+  // Week 6 crossover marker (Day 42)
+  el('line', { x1: X(42), x2: X(42), y1: Y(3), y2: Y(0), stroke: '#93a399', 'stroke-width': 1, 'stroke-dasharray': '3 4' });
+  el('circle', { cx: X(42), cy: Y(3), r: 5, fill: '#fff', stroke: 'hsl(152 89% 26%)', 'stroke-width': 2.5 });
+  el('text', { x: X(42), y: Y(0) - 8, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 700, fill: 'hsl(152 89% 26%)' }, 'Week 6');
+
+  // Day-60 endpoint
+  el('circle', { cx: X(60), cy: Y(7.65), r: 5, fill: 'hsl(152 89% 39%)', stroke: '#fff', 'stroke-width': 2 });
+  el('text', { x: X(60) - 10, y: Y(7.65) - 12, 'text-anchor': 'end', 'font-size': 12, 'font-weight': 700, fill: 'hsl(152 89% 26%)' }, '$7.65M/mo');
+  el('text', { x: X(60) - 10, y: Y(7.65) + 4, 'text-anchor': 'end', 'font-size': 10.5, fill: '#7a8a80' }, '$91.7M annualized');
+})();
+</script>
+
+</body>
+</html>
