@@ -5,3 +5,4 @@
 wrangler.jsonc
 serve.ps1
 node_modules/
+.wrangler/
